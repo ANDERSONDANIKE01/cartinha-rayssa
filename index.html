@@ -33,6 +33,7 @@ body{
  background:#ffe8b6;box-shadow:0 0 50px #ffe4a877;
 }
 .city{
+ display:none;
  position:absolute;bottom:0;width:100%;height:48%;
  display:flex;align-items:end;justify-content:space-around;
 }
@@ -53,6 +54,7 @@ body{
  opacity:.65;
 }
 .street{
+ display:none;
  position:absolute;bottom:0;height:14%;width:100%;
  background:linear-gradient(#28202e,#100d17);
  border-top:2px solid #d7a96b77;
@@ -133,6 +135,26 @@ body{
 @media(prefers-reduced-motion:reduce){
  *,*:before,*:after{animation:none!important}
 }
+
+#art{
+ position:absolute;inset:0;width:100%;height:100%;
+ z-index:1;pointer-events:none;
+}
+#art .drawing{display:none}
+#film[data-scene="0"] #draw0,
+#film[data-scene="1"] #draw1,
+#film[data-scene="2"] #draw2,
+#film[data-scene="3"] #draw3,
+#film[data-scene="4"] #draw4,
+#film[data-scene="5"] #draw5{display:block}
+.scene{z-index:3}
+#art .float{animation:float 4s ease-in-out infinite}
+#art .twinkle{animation:twinkle 2s ease-in-out infinite alternate}
+#art .move{animation:move 7s ease-in-out infinite alternate}
+@keyframes float{50%{transform:translateY(-13px)}}
+@keyframes twinkle{to{opacity:.25}}
+@keyframes move{to{transform:translateX(35px)}}
+
 </style>
 </head>
 <body>
@@ -149,6 +171,117 @@ body{
   <div class="building" style="--h:52%"></div>
  </div>
  <div class="street"></div>
+
+<svg id="art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"
+     xmlns="http://www.w3.org/2000/svg">
+
+ <g id="draw0" class="drawing">
+  <circle cx="310" cy="145" r="48" fill="#ffe7b3" opacity=".9"/>
+  <path d="M0 570 L70 450 130 540 200 410 270 530 340 440 400 550 V800 H0Z" fill="#38233e"/>
+  <path d="M0 630 L400 630 V800 H0Z" fill="#171321"/>
+  <g fill="#e7bd7b">
+   <circle class="twinkle" cx="60" cy="160" r="3"/>
+   <circle class="twinkle" cx="170" cy="100" r="3"/>
+   <circle class="twinkle" cx="250" cy="260" r="3"/>
+   <circle class="twinkle" cx="350" cy="330" r="3"/>
+  </g>
+  <path d="M0 700 Q200 630 400 700" stroke="#d6a96f" stroke-width="2" fill="none"/>
+  <g class="float" fill="#e9bd83">
+   <path d="M195 620 Q180 580 200 560 Q220 580 205 620Z"/>
+   <path d="M205 620 Q230 585 245 600 Q240 625 205 630Z"/>
+  </g>
+ </g>
+
+ <g id="draw1" class="drawing">
+  <circle cx="320" cy="125" r="42" fill="#f8d99d"/>
+  <path d="M0 500 Q100 420 200 500 T400 500 V800 H0Z" fill="#3b2440"/>
+  <g fill="#211a31" stroke="#c79b69" stroke-width="2">
+   <rect x="20" y="340" width="70" height="230"/>
+   <rect x="110" y="270" width="75" height="300"/>
+   <rect x="205" y="330" width="70" height="240"/>
+   <rect x="295" y="245" width="80" height="325"/>
+  </g>
+  <g fill="#f5c982">
+   <path d="M35 370h12v18H35zm28 0h12v18H63zm-28 42h12v18H35zm28 0h12v18H63z"/>
+   <path d="M127 300h13v20h-13zm30 0h13v20h-13zm-30 45h13v20h-13zm30 0h13v20h-13z"/>
+   <path d="M312 275h13v20h-13zm30 0h13v20h-13zm-30 45h13v20h-13zm30 0h13v20h-13z"/>
+  </g>
+  <path d="M0 600 Q200 550 400 600" stroke="#e4bd81" stroke-width="3" fill="none"/>
+  <g class="move">
+   <rect x="150" y="625" width="95" height="38" rx="12" fill="#c88b72"/>
+   <circle cx="170" cy="665" r="9" fill="#171321"/>
+   <circle cx="225" cy="665" r="9" fill="#171321"/>
+  </g>
+ </g>
+
+ <g id="draw2" class="drawing">
+  <path d="M0 490 Q100 390 200 490 T400 490 V800 H0Z" fill="#43263d"/>
+  <path d="M0 600 Q200 550 400 600" stroke="#e3bd83" stroke-width="3" fill="none"/>
+  <g stroke="#d8aa77" stroke-width="3" fill="none">
+   <path d="M45 580V380 Q200 220 355 380V580"/>
+   <path d="M70 580V400 Q200 275 330 400V580"/>
+  </g>
+  <g class="float">
+   <path d="M185 490 Q150 440 180 420 Q205 430 200 470 Q220 420 245 440 Q255 475 205 495Z" fill="#e99aaa"/>
+   <path d="M200 490V570" stroke="#82a77a" stroke-width="4"/>
+  </g>
+  <g fill="#f7d9a0">
+   <circle class="twinkle" cx="70" cy="170" r="4"/>
+   <circle class="twinkle" cx="300" cy="210" r="4"/>
+   <circle class="twinkle" cx="200" cy="120" r="3"/>
+  </g>
+ </g>
+
+ <g id="draw3" class="drawing">
+  <path d="M0 540 Q200 440 400 540 V800 H0Z" fill="#38243c"/>
+  <path d="M0 620 Q200 560 400 620" stroke="#d8b27d" stroke-width="3" fill="none"/>
+  <g class="float">
+   <path d="M200 530 C120 450 100 390 150 370 C180 360 200 390 200 410 C220 360 270 360 290 390 C320 440 260 490 200 530Z" fill="#d77d98"/>
+   <path d="M200 530V640" stroke="#91a87d" stroke-width="5"/>
+   <path d="M200 590Q150 550 135 575Q160 615 200 605" fill="#719274"/>
+   <path d="M200 610Q250 565 270 590Q250 625 200 625" fill="#719274"/>
+  </g>
+  <g fill="#f3d69e">
+   <circle cx="75" cy="260" r="4"/><circle cx="325" cy="190" r="4"/>
+   <circle cx="285" cy="300" r="3"/><circle cx="120" cy="160" r="3"/>
+  </g>
+ </g>
+
+ <g id="draw4" class="drawing">
+  <circle cx="200" cy="390" r="125" fill="#d9a56f" opacity=".12"/>
+  <g class="float" stroke="#eac58d" stroke-width="3" fill="none">
+   <path d="M90 570 Q120 390 200 350 Q280 390 310 570"/>
+   <path d="M125 570 Q145 430 200 405 Q255 430 275 570"/>
+  </g>
+  <g fill="#e8a0b2">
+   <path d="M200 470 Q150 425 175 400 Q195 385 200 420 Q220 385 240 400 Q260 425 200 470Z"/>
+   <path d="M95 330 Q65 290 90 275 Q110 270 112 300 Q130 270 145 290 Q155 315 95 330Z"/>
+   <path d="M305 300 Q275 260 300 245 Q320 240 322 270 Q340 240 355 260 Q365 285 305 300Z"/>
+  </g>
+  <g stroke="#f0d29b" stroke-width="2">
+   <path d="M200 470V610"/>
+   <path d="M95 330V440"/>
+   <path d="M305 300V420"/>
+  </g>
+ </g>
+
+ <g id="draw5" class="drawing">
+  <circle cx="200" cy="330" r="150" fill="#e6b77e" opacity=".12"/>
+  <g class="float">
+   <path d="M145 500 Q145 425 175 420 Q200 415 200 455 Q200 415 225 420 Q255 425 255 500Z" fill="#282033"/>
+   <circle cx="174" cy="410" r="25" fill="#c58e79"/>
+   <circle cx="226" cy="410" r="25" fill="#dba18b"/>
+   <path d="M165 475Q200 515 235 475" stroke="#e9c48e" stroke-width="4" fill="none"/>
+  </g>
+  <g fill="#e9c48e">
+   <path class="twinkle" d="M90 240l8 18 18 8-18 8-8 18-8-18-18-8 18-8Z"/>
+   <path class="twinkle" d="M310 220l6 14 14 6-14 6-6 14-6-14-14-6 14-6Z"/>
+   <path class="twinkle" d="M200 150l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z"/>
+  </g>
+  <path d="M0 650 Q200 590 400 650" stroke="#d8b27d" stroke-width="2" fill="none"/>
+ </g>
+</svg>
+
 
  <div id="progress">
   <i class="done"></i><i></i><i></i><i></i><i></i><i></i>
@@ -224,11 +357,12 @@ const bars=[...document.querySelectorAll('#progress i')];
 let current=0;
 let timer=null;
 let started=false;
-const duration=8500;
+const duration=12000;
 
 function showScene(index){
  scenes.forEach((s,i)=>s.classList.toggle('active',i===index));
  bars.forEach((b,i)=>b.classList.toggle('done',i<=index));
+ document.getElementById('film').dataset.scene=String(index);
  current=index;
 }
 function nextScene(){
