@@ -3,387 +3,273 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#100914">
-<title>Uma noite para Rayssa</title>
+<meta name="theme-color" content="#21172a">
+<title>Um conto para Rayssa</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
-
 *{box-sizing:border-box}
-body{
- margin:0;background:#100914;color:#fff2e6;
- font-family:'DM Sans',sans-serif;overflow:hidden;
-}
-#film{
- min-height:100svh;position:relative;overflow:hidden;
- background:linear-gradient(#171329,#57263f 65%,#160d1b);
-}
-.sky{
- position:absolute;inset:0;
- background:
- radial-gradient(circle at 15% 18%,#fff 1px,transparent 2px),
- radial-gradient(circle at 80% 12%,#fff 1px,transparent 2px),
- radial-gradient(circle at 65% 27%,#fff 1px,transparent 2px),
- radial-gradient(circle at 30% 38%,#fff 1px,transparent 2px),
- radial-gradient(circle at 90% 42%,#fff 1px,transparent 2px);
- background-size:140px 110px,180px 150px,130px 170px,170px 130px,190px 160px;
-}
-.moon{
- position:absolute;right:13%;top:10%;
- width:75px;height:75px;border-radius:50%;
- background:#ffe8b6;box-shadow:0 0 50px #ffe4a877;
-}
-.city{
- display:none;
- position:absolute;bottom:0;width:100%;height:48%;
- display:flex;align-items:end;justify-content:space-around;
-}
-.building{
- position:relative;width:13%;height:var(--h);
- background:linear-gradient(90deg,#171522,#292036);
- border:1px solid #b68b7440;
- box-shadow:inset 0 0 20px #0008;
-}
-.building:before{
- content:"";position:absolute;inset:12px 8px;
- background:repeating-linear-gradient(0deg,transparent 0 17px,#edc17b 18px 22px,transparent 23px 30px);
- opacity:.75;
-}
-.building:after{
- content:"";position:absolute;inset:12px 8px;
- background:repeating-linear-gradient(90deg,transparent 0 14px,#edc17b 15px 18px,transparent 19px 27px);
- opacity:.65;
-}
-.street{
- display:none;
- position:absolute;bottom:0;height:14%;width:100%;
- background:linear-gradient(#28202e,#100d17);
- border-top:2px solid #d7a96b77;
-}
-.street:after{
- content:"";position:absolute;top:50%;left:0;width:100%;height:2px;
- background:repeating-linear-gradient(90deg,#f3d59a 0 35px,transparent 35px 70px);
-}
+body{margin:0;background:#171322;color:#fff1df;font-family:'DM Sans',sans-serif;overflow:hidden}
+#book{height:100svh;position:relative;overflow:hidden;background:#30213a}
 .scene{
- position:absolute;inset:0;display:none;
- align-items:center;justify-content:center;flex-direction:column;
- text-align:center;padding:35px 25px 22%;
- animation:appear 1.3s ease both;
- z-index:2;
+ position:absolute;inset:0;display:none;overflow:hidden;
+ animation:fadeIn 1.4s ease both;
 }
-.scene.active{display:flex}
-.scene h1{
- font:500 clamp(55px,13vw,90px)/.9 'Cormorant Garamond',serif;
- color:#ffe9c9;margin:10px 0;
- text-shadow:0 0 35px #e3ad7c66;
+.scene.active{display:block}
+.art{position:absolute;inset:0;width:100%;height:100%}
+.caption{
+ position:absolute;z-index:3;left:8%;right:8%;top:12%;
+ text-align:center;text-shadow:0 2px 18px #1b1125;
 }
-.scene h2{
- font:400 clamp(35px,9vw,57px)/1.05 'Cormorant Garamond',serif;
- color:#ffe8d0;margin:0 auto 20px;max-width:600px;
+.tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#f1d29b}
+h1,h2{font-family:'Cormorant Garamond',serif;font-weight:400}
+h1{font-size:clamp(64px,15vw,100px);line-height:.85;margin:22px 0;color:#fff0d4}
+h2{font-size:clamp(34px,8vw,52px);line-height:1.02;margin:15px auto;color:#fff0d4}
+.caption p{
+ font:clamp(21px,5vw,27px)/1.3 'Cormorant Garamond',serif;
+ max-width:470px;margin:18px auto;color:#f8e4d1
 }
-.scene p{
- font:400 clamp(21px,5.5vw,29px)/1.35 'Cormorant Garamond',serif;
- color:#f6dfd1;max-width:520px;margin:10px auto;
-}
-.eyebrow{
- color:#e9c48e;text-transform:uppercase;
- letter-spacing:4px;font-size:10px;
-}
-.rule{width:55px;height:1px;background:#e9c48e;margin:20px auto}
-.heart{color:#e99aab;font-size:28px;animation:pulse 1.8s infinite}
-#music{
- position:absolute;z-index:8;bottom:15px;left:50%;
- transform:translateX(-50%);width:min(90%,360px);
- text-align:center;
-}
-#music iframe{
- width:100%;height:80px;border:0;border-radius:12px;
- opacity:.92;
-}
-#music a{color:#f2d4ac;font-size:11px}
-#hint{font-size:10px;color:#e8d5c4;margin:5px}
-#progress{
- position:absolute;top:18px;left:50%;transform:translateX(-50%);
- display:flex;gap:6px;z-index:9;
-}
-#progress i{width:24px;height:2px;background:#ffffff45}
-#progress i.done{background:#e9c48e}
-#skip{
- position:absolute;right:16px;top:12px;z-index:10;
- background:#21142199;color:#f8dfc5;
- border:1px solid #e9c48e66;border-radius:20px;
- padding:9px 13px;font-size:10px;
-}
-#start{
- position:absolute;inset:0;z-index:20;
+#opening{
+ position:absolute;inset:0;z-index:10;
  display:flex;align-items:center;justify-content:center;
- flex-direction:column;text-align:center;padding:30px;
- background:linear-gradient(#160e20eF,#281421eF);
+ flex-direction:column;text-align:center;padding:25px;
+ background:linear-gradient(#21182bee,#3c263fee);
 }
-#start h2{
- font:400 42px 'Cormorant Garamond',serif;
+#opening h1{font-size:76px}
+#opening p{font:italic 25px 'Cormorant Garamond';max-width:330px}
+button{
+ border:1px solid #f0d09b;background:#e8c38c;color:#261827;
+ padding:14px 26px;border-radius:30px;letter-spacing:1px;
+ font-size:11px;margin-top:20px;cursor:pointer
 }
-#start button{
- background:linear-gradient(135deg,#f4d8a5,#c18c55);
- color:#21111a;border:0;border-radius:30px;
- padding:15px 28px;font-weight:500;letter-spacing:1px;
-}
-@keyframes appear{
- from{opacity:0;transform:translateY(22px);filter:blur(5px)}
- to{opacity:1;transform:translateY(0);filter:blur(0)}
-}
-@keyframes pulse{50%{transform:scale(1.2)}}
-@media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important}
-}
-
-#art{
- position:absolute;inset:0;width:100%;height:100%;
- z-index:1;pointer-events:none;
-}
-#art .drawing{display:none}
-#film[data-scene="0"] #draw0,
-#film[data-scene="1"] #draw1,
-#film[data-scene="2"] #draw2,
-#film[data-scene="3"] #draw3,
-#film[data-scene="4"] #draw4,
-#film[data-scene="5"] #draw5{display:block}
-.scene{z-index:3}
-#art .float{animation:float 4s ease-in-out infinite}
-#art .twinkle{animation:twinkle 2s ease-in-out infinite alternate}
-#art .move{animation:move 7s ease-in-out infinite alternate}
-@keyframes float{50%{transform:translateY(-13px)}}
-@keyframes twinkle{to{opacity:.25}}
-@keyframes move{to{transform:translateX(35px)}}
-
+#progress{position:absolute;z-index:8;top:17px;left:0;right:0;display:flex;justify-content:center;gap:5px}
+#progress i{height:2px;width:25px;background:#ffffff55}
+#progress i.done{background:#f0d09b}
+#skip{position:absolute;z-index:9;right:13px;top:32px;background:#20162b99;color:#fff0d4;border-color:#e9c58d;padding:8px 13px}
+#music{position:absolute;z-index:7;bottom:7px;left:50%;transform:translateX(-50%);width:min(90%,350px);text-align:center}
+#music iframe{width:100%;height:80px;border:0;border-radius:10px}
+#music small{font-size:10px;color:#f4dfc5}
+.credit{position:absolute;bottom:105px;left:0;right:0;text-align:center;font:italic 22px 'Cormorant Garamond';color:#ffe0ad;z-index:4}
+.float{animation:float 4s ease-in-out infinite}
+.sway{transform-origin:bottom;animation:sway 5s ease-in-out infinite}
+.twinkle{animation:twinkle 2s ease-in-out infinite alternate}
+.walk{animation:walk 3s ease-in-out infinite alternate}
+@keyframes fadeIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
+@keyframes float{50%{transform:translateY(-12px)}}
+@keyframes sway{50%{transform:rotate(4deg)}}
+@keyframes twinkle{to{opacity:.2}}
+@keyframes walk{to{transform:translateX(18px)}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
 </style>
 </head>
 <body>
-<div id="film">
- <div class="sky"></div><div class="moon"></div>
+<div id="book">
 
- <div class="city">
-  <div class="building" style="--h:48%"></div>
-  <div class="building" style="--h:75%"></div>
-  <div class="building" style="--h:58%"></div>
-  <div class="building" style="--h:90%"></div>
-  <div class="building" style="--h:65%"></div>
-  <div class="building" style="--h:80%"></div>
-  <div class="building" style="--h:52%"></div>
- </div>
- <div class="street"></div>
+<div id="progress">
+ <i class="done"></i><i></i><i></i><i></i><i></i>
+</div>
+<button id="skip" onclick="next()">Próxima cena ›</button>
 
-<svg id="art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice"
-     xmlns="http://www.w3.org/2000/svg">
-
- <g id="draw0" class="drawing">
-  <circle cx="310" cy="145" r="48" fill="#ffe7b3" opacity=".9"/>
-  <path d="M0 570 L70 450 130 540 200 410 270 530 340 440 400 550 V800 H0Z" fill="#38233e"/>
-  <path d="M0 630 L400 630 V800 H0Z" fill="#171321"/>
-  <g fill="#e7bd7b">
-   <circle class="twinkle" cx="60" cy="160" r="3"/>
-   <circle class="twinkle" cx="170" cy="100" r="3"/>
-   <circle class="twinkle" cx="250" cy="260" r="3"/>
-   <circle class="twinkle" cx="350" cy="330" r="3"/>
-  </g>
-  <path d="M0 700 Q200 630 400 700" stroke="#d6a96f" stroke-width="2" fill="none"/>
-  <g class="float" fill="#e9bd83">
-   <path d="M195 620 Q180 580 200 560 Q220 580 205 620Z"/>
-   <path d="M205 620 Q230 585 245 600 Q240 625 205 630Z"/>
-  </g>
- </g>
-
- <g id="draw1" class="drawing">
-  <circle cx="320" cy="125" r="42" fill="#f8d99d"/>
-  <path d="M0 500 Q100 420 200 500 T400 500 V800 H0Z" fill="#3b2440"/>
-  <g fill="#211a31" stroke="#c79b69" stroke-width="2">
-   <rect x="20" y="340" width="70" height="230"/>
-   <rect x="110" y="270" width="75" height="300"/>
-   <rect x="205" y="330" width="70" height="240"/>
-   <rect x="295" y="245" width="80" height="325"/>
-  </g>
-  <g fill="#f5c982">
-   <path d="M35 370h12v18H35zm28 0h12v18H63zm-28 42h12v18H35zm28 0h12v18H63z"/>
-   <path d="M127 300h13v20h-13zm30 0h13v20h-13zm-30 45h13v20h-13zm30 0h13v20h-13z"/>
-   <path d="M312 275h13v20h-13zm30 0h13v20h-13zm-30 45h13v20h-13zm30 0h13v20h-13z"/>
-  </g>
-  <path d="M0 600 Q200 550 400 600" stroke="#e4bd81" stroke-width="3" fill="none"/>
-  <g class="move">
-   <rect x="150" y="625" width="95" height="38" rx="12" fill="#c88b72"/>
-   <circle cx="170" cy="665" r="9" fill="#171321"/>
-   <circle cx="225" cy="665" r="9" fill="#171321"/>
-  </g>
- </g>
-
- <g id="draw2" class="drawing">
-  <path d="M0 490 Q100 390 200 490 T400 490 V800 H0Z" fill="#43263d"/>
-  <path d="M0 600 Q200 550 400 600" stroke="#e3bd83" stroke-width="3" fill="none"/>
-  <g stroke="#d8aa77" stroke-width="3" fill="none">
-   <path d="M45 580V380 Q200 220 355 380V580"/>
-   <path d="M70 580V400 Q200 275 330 400V580"/>
-  </g>
-  <g class="float">
-   <path d="M185 490 Q150 440 180 420 Q205 430 200 470 Q220 420 245 440 Q255 475 205 495Z" fill="#e99aaa"/>
-   <path d="M200 490V570" stroke="#82a77a" stroke-width="4"/>
-  </g>
-  <g fill="#f7d9a0">
-   <circle class="twinkle" cx="70" cy="170" r="4"/>
-   <circle class="twinkle" cx="300" cy="210" r="4"/>
-   <circle class="twinkle" cx="200" cy="120" r="3"/>
-  </g>
- </g>
-
- <g id="draw3" class="drawing">
-  <path d="M0 540 Q200 440 400 540 V800 H0Z" fill="#38243c"/>
-  <path d="M0 620 Q200 560 400 620" stroke="#d8b27d" stroke-width="3" fill="none"/>
-  <g class="float">
-   <path d="M200 530 C120 450 100 390 150 370 C180 360 200 390 200 410 C220 360 270 360 290 390 C320 440 260 490 200 530Z" fill="#d77d98"/>
-   <path d="M200 530V640" stroke="#91a87d" stroke-width="5"/>
-   <path d="M200 590Q150 550 135 575Q160 615 200 605" fill="#719274"/>
-   <path d="M200 610Q250 565 270 590Q250 625 200 625" fill="#719274"/>
-  </g>
-  <g fill="#f3d69e">
-   <circle cx="75" cy="260" r="4"/><circle cx="325" cy="190" r="4"/>
-   <circle cx="285" cy="300" r="3"/><circle cx="120" cy="160" r="3"/>
-  </g>
- </g>
-
- <g id="draw4" class="drawing">
-  <circle cx="200" cy="390" r="125" fill="#d9a56f" opacity=".12"/>
-  <g class="float" stroke="#eac58d" stroke-width="3" fill="none">
-   <path d="M90 570 Q120 390 200 350 Q280 390 310 570"/>
-   <path d="M125 570 Q145 430 200 405 Q255 430 275 570"/>
-  </g>
-  <g fill="#e8a0b2">
-   <path d="M200 470 Q150 425 175 400 Q195 385 200 420 Q220 385 240 400 Q260 425 200 470Z"/>
-   <path d="M95 330 Q65 290 90 275 Q110 270 112 300 Q130 270 145 290 Q155 315 95 330Z"/>
-   <path d="M305 300 Q275 260 300 245 Q320 240 322 270 Q340 240 355 260 Q365 285 305 300Z"/>
-  </g>
-  <g stroke="#f0d29b" stroke-width="2">
-   <path d="M200 470V610"/>
-   <path d="M95 330V440"/>
-   <path d="M305 300V420"/>
-  </g>
- </g>
-
- <g id="draw5" class="drawing">
-  <circle cx="200" cy="330" r="150" fill="#e6b77e" opacity=".12"/>
-  <g class="float">
-   <path d="M145 500 Q145 425 175 420 Q200 415 200 455 Q200 415 225 420 Q255 425 255 500Z" fill="#282033"/>
-   <circle cx="174" cy="410" r="25" fill="#c58e79"/>
-   <circle cx="226" cy="410" r="25" fill="#dba18b"/>
-   <path d="M165 475Q200 515 235 475" stroke="#e9c48e" stroke-width="4" fill="none"/>
-  </g>
-  <g fill="#e9c48e">
-   <path class="twinkle" d="M90 240l8 18 18 8-18 8-8 18-8-18-18-8 18-8Z"/>
-   <path class="twinkle" d="M310 220l6 14 14 6-14 6-6 14-6-14-14-6 14-6Z"/>
-   <path class="twinkle" d="M200 150l5 12 12 5-12 5-5 12-5-12-12-5 12-5Z"/>
-  </g>
-  <path d="M0 650 Q200 590 400 650" stroke="#d8b27d" stroke-width="2" fill="none"/>
- </g>
+<!-- CENA 1: A CIDADE ENCANTADA -->
+<section class="scene active">
+<svg class="art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+<defs>
+ <linearGradient id="sky1" x2="0" y2="1"><stop stop-color="#20203d"/><stop offset=".65" stop-color="#84506b"/><stop offset="1" stop-color="#e4a477"/></linearGradient>
+ <linearGradient id="window1" x2="0" y2="1"><stop stop-color="#ffe5a2"/><stop offset="1" stop-color="#d58a62"/></linearGradient>
+</defs>
+<rect width="400" height="800" fill="url(#sky1)"/>
+<circle cx="310" cy="170" r="48" fill="#ffe8b9"/>
+<g fill="#fff1d4">
+ <circle class="twinkle" cx="45" cy="115" r="3"/><circle class="twinkle" cx="120" cy="75" r="2"/>
+ <circle class="twinkle" cx="220" cy="120" r="3"/><circle class="twinkle" cx="365" cy="85" r="2"/>
+ <circle cx="75" cy="220" r="2"/><circle cx="260" cy="260" r="2"/>
+</g>
+<path d="M0 510 Q100 420 200 490 T400 470 V800 H0Z" fill="#44314c"/>
+<g fill="#29253d" stroke="#b27b75" stroke-width="2">
+ <path d="M-15 500V330L30 290 75 330V500Z"/>
+ <path d="M75 500V250L130 210 185 250V500Z"/>
+ <path d="M190 500V325L235 285 280 325V500Z"/>
+ <path d="M280 500V235L340 190 405 235V500Z"/>
+</g>
+<g fill="url(#window1)">
+ <path d="M15 350h13v28H15zm30 0h13v28H45zm-30 55h13v28H15zm30 0h13v28H45z"/>
+ <path d="M95 275h15v30H95zm45 0h15v30h-15zm-45 60h15v30H95zm45 0h15v30h-15z"/>
+ <path d="M210 350h14v28h-14zm38 0h14v28h-14z"/>
+ <path d="M300 260h15v32h-15zm48 0h15v32h-15zm-48 65h15v32h-15zm48 0h15v32h-15z"/>
+</g>
+<path d="M0 570Q200 520 400 570V800H0Z" fill="#211d31"/>
+<path d="M0 650Q200 600 400 650" stroke="#f0bd83" stroke-width="3" fill="none"/>
+<g class="float" fill="#e9b4a2"><path d="M195 600q-30-35 0-48 22 12 10 40 28-35 43-15 0 25-53 35z"/></g>
 </svg>
+<div class="caption">
+ <div class="tag">Era uma vez...</div>
+ <h1>Rayssa</h1>
+ <p>Em uma cidade cheia de luzes, algumas histórias começam sem fazer barulho.</p>
+</div>
+</section>
 
+<!-- CENA 2: A PONTE -->
+<section class="scene">
+<svg class="art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="sky2" x2="0" y2="1"><stop stop-color="#263451"/><stop offset="1" stop-color="#bd8290"/></linearGradient></defs>
+<rect width="400" height="800" fill="url(#sky2)"/>
+<circle cx="70" cy="175" r="34" fill="#ffe2b2"/>
+<path d="M0 460Q200 430 400 460V800H0Z" fill="#34475c"/>
+<path d="M0 550Q200 480 400 550" fill="none" stroke="#f0c28c" stroke-width="4"/>
+<path d="M0 580Q200 510 400 580" fill="none" stroke="#e8b78a" stroke-width="3"/>
+<path d="M0 620Q200 550 400 620" fill="none" stroke="#f0c28c" stroke-width="2"/>
+<path d="M0 580Q200 370 400 580" stroke="#30263e" stroke-width="13" fill="none"/>
+<path d="M0 580Q200 370 400 580" stroke="#e9c28f" stroke-width="3" fill="none"/>
+<g stroke="#e9c28f" stroke-width="3">
+ <path d="M40 560V420M100 510V390M160 470V375M220 470V375M280 510V390M340 560V420"/>
+</g>
+<g fill="#f9d79c">
+ <circle cx="40" cy="420" r="5"/><circle cx="100" cy="390" r="5"/><circle cx="160" cy="375" r="5"/>
+ <circle cx="220" cy="375" r="5"/><circle cx="280" cy="390" r="5"/><circle cx="340" cy="420" r="5"/>
+</g>
+<path d="M0 720Q200 670 400 720" stroke="#e8b77c" stroke-width="2" fill="none"/>
+<g class="float" fill="#f4d69e"><path d="M200 250l8 18 18 8-18 8-8 18-8-18-18-8 18-8z"/></g>
+</svg>
+<div class="caption">
+ <div class="tag">Capítulo 02 · Um encontro</div>
+ <h2>Às vezes, uma conversa ilumina mais que a cidade inteira.</h2>
+ <p>E a vontade de conhecer alguém vira a parte mais bonita do caminho.</p>
+</div>
+</section>
 
- <div id="progress">
-  <i class="done"></i><i></i><i></i><i></i><i></i><i></i>
+<!-- CENA 3: JARDIM -->
+<section class="scene">
+<svg class="art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="garden" x2="0" y2="1"><stop stop-color="#6d5975"/><stop offset="1" stop-color="#e4a18e"/></linearGradient></defs>
+<rect width="400" height="800" fill="url(#garden)"/>
+<circle cx="300" cy="190" r="55" fill="#ffe1b1"/>
+<path d="M0 480Q200 390 400 480V800H0Z" fill="#435345"/>
+<path d="M0 600Q200 520 400 600V800H0Z" fill="#30483f"/>
+<g fill="#78936c">
+ <circle cx="35" cy="470" r="60"/><circle cx="90" cy="430" r="55"/>
+ <circle cx="340" cy="460" r="70"/><circle cx="285" cy="430" r="48"/>
+</g>
+<g class="sway" stroke="#78966c" stroke-width="5" fill="none">
+ <path d="M70 700Q65 550 100 480M330 700Q335 540 300 480"/>
+</g>
+<g class="float">
+ <path d="M190 520Q140 465 175 440Q195 425 200 465Q220 420 245 445Q260 480 200 530Z" fill="#e99caf"/>
+ <path d="M200 530V650" stroke="#83a77b" stroke-width="5"/>
+ <path d="M200 590Q155 550 140 575Q165 610 200 610" fill="#91aa7a"/>
+</g>
+<g fill="#f5d69b">
+ <circle class="twinkle" cx="80" cy="240" r="4"/><circle class="twinkle" cx="250" cy="300" r="3"/>
+ <circle class="twinkle" cx="350" cy="260" r="4"/><circle cx="150" cy="180" r="3"/>
+</g>
+</svg>
+<div class="caption">
+ <div class="tag">Capítulo 03 · Pequenos detalhes</div>
+ <h2>Gosto de conhecer você.</h2>
+ <p>Das conversas, das risadas e dessa leveza que faz a gente querer repetir os momentos.</p>
+</div>
+</section>
+
+<!-- CENA 4: RUA ROMÂNTICA -->
+<section class="scene">
+<svg class="art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="street" x2="0" y2="1"><stop stop-color="#332c4b"/><stop offset="1" stop-color="#a15e6b"/></linearGradient></defs>
+<rect width="400" height="800" fill="url(#street)"/>
+<path d="M0 0H100L160 500H0ZM300 0H400V500H240Z" fill="#39283e"/>
+<g fill="#e9b67f">
+ <path d="M20 100h18v35H20zm45 0h18v35H65zM20 170h18v35H20zm45 0h18v35H65z"/>
+ <path d="M320 90h18v35h-18zm45 0h18v35h-18zm-45 70h18v35h-18zm45 0h18v35h-18z"/>
+</g>
+<path d="M100 0L165 500H235L300 0" fill="#6b4858"/>
+<path d="M0 500L165 500 100 800H0ZM400 500L235 500 300 800H400Z" fill="#282238"/>
+<path d="M165 500L235 500 330 800H70Z" fill="#514052"/>
+<path d="M200 510V800" stroke="#e9bf8c" stroke-width="2" stroke-dasharray="15 20"/>
+<g class="float" fill="#e7a1a7">
+ <path d="M190 440q-30-35 0-48 22 12 10 40 28-35 43-15 0 25-53 35z"/>
+</g>
+<g fill="#ffe0a7"><circle cx="200" cy="300" r="5"/><circle cx="200" cy="390" r="4"/></g>
+</svg>
+<div class="caption">
+ <div class="tag">Capítulo 04 · Sem pressa</div>
+ <h2>Não quero escrever o futuro antes da hora.</h2>
+ <p>Quero que cada passo aconteça naturalmente, com respeito, liberdade e vontade dos dois lados.</p>
+</div>
+</section>
+
+<!-- CENA 5: FINAL -->
+<section class="scene">
+<svg class="art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
+<defs><linearGradient id="endSky" x2="0" y2="1"><stop stop-color="#211d3d"/><stop offset=".6" stop-color="#81506a"/><stop offset="1" stop-color="#e5a77f"/></linearGradient></defs>
+<rect width="400" height="800" fill="url(#endSky)"/>
+<circle cx="200" cy="235" r="85" fill="#ffe3b2" opacity=".95"/>
+<circle cx="200" cy="235" r="115" fill="#ffe3b2" opacity=".12"/>
+<path d="M0 530Q200 450 400 530V800H0Z" fill="#352b46"/>
+<g fill="#28243b">
+ <path d="M-10 530V390H65V530ZM80 530V330H150V530ZM245 530V350H320V530ZM335 530V410H410V530Z"/>
+</g>
+<g fill="#f2c98d">
+ <path d="M5 420h12v18H5zm28 0h12v18H33zm57-65h12v18H90zm35 0h12v18h-12z"/>
+ <path d="M255 385h12v18h-12zm35 0h12v18h-12zm58 40h12v18h-12z"/>
+</g>
+<path d="M0 650Q200 590 400 650" stroke="#f1c18a" stroke-width="3" fill="none"/>
+<g class="float" fill="#e99cac">
+ <path d="M200 570Q155 525 180 500Q200 485 205 525Q225 485 245 505Q260 540 200 570Z"/>
+</g>
+<g fill="#ffe6b8">
+ <circle class="twinkle" cx="70" cy="150" r="3"/><circle class="twinkle" cx="330" cy="120" r="3"/>
+ <circle class="twinkle" cx="110" cy="270" r="2"/><circle class="twinkle" cx="290" cy="300" r="2"/>
+</g>
+</svg>
+<div class="caption" style="top:13%">
+ <div class="tag">Último capítulo</div>
+ <h2>Não procuro uma história perfeita.</h2>
+ <p>Gosto da ideia de descobrir, com calma, tudo aquilo que ainda podemos viver.</p>
+ <p style="color:#ffe0ad">Que nunca faltem motivos para sorrir.</p>
  </div>
- <button id="skip" onclick="nextScene()">Pular cena ›</button>
+ <div class="credit">Com carinho, Anderson ♥</div>
+</section>
 
- <section class="scene active">
-  <div class="eyebrow">Uma noite especial</div>
-  <div class="heart">✧</div>
-  <h1>Rayssa</h1>
-  <div class="rule"></div>
-  <p>Algumas pessoas chegam de mansinho…</p>
- </section>
-
- <section class="scene">
-  <div class="eyebrow">Cena 02 · A descoberta</div>
-  <h2>E, sem perceber, começam a mudar a paisagem dos nossos dias.</h2>
-  <p>Como as luzes de uma cidade que fica ainda mais bonita à noite.</p>
- </section>
-
- <section class="scene">
-  <div class="eyebrow">Cena 03 · O que eu sinto</div>
-  <h2>Gosto de conhecer você.</h2>
-  <p>Das conversas, das risadas e dos pequenos momentos que dão vontade de viver outros.</p>
- </section>
-
- <section class="scene">
-  <div class="eyebrow">Cena 04 · Sem pressa</div>
-  <h2>Não quero apressar a história.</h2>
-  <p>Quero que cada coisa aconteça naturalmente, com liberdade, respeito e vontade dos dois lados.</p>
- </section>
-
- <section class="scene">
-  <div class="eyebrow">Cena 05 · O que importa</div>
-  <h2>Não procuro perfeição.</h2>
-  <p>Acredito na beleza de duas pessoas que se acolhem, se respeitam e escolhem continuar se conhecendo.</p>
- </section>
-
- <section class="scene">
-  <div class="eyebrow">Última cena</div>
-  <h2>Que a vida ainda nos reserve boas surpresas.</h2>
-  <p>E que nunca faltem motivos para sorrir, tranquilidade no coração e carinho pelo caminho.</p>
-  <div class="rule"></div>
-  <p style="font-size:27px;color:#e9c48e">Com carinho, Anderson.</p>
-  <div class="heart">♥</div>
- </section>
-
- <div id="music">
-  <iframe id="spotify"
-   src="https://open.spotify.com/embed/track/4l4KExqbo5UOT2huLAjMDE?utm_source=generator&autoplay=1"
-   allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
-   loading="eager"></iframe>
-  <div id="hint">Trilha sonora · Spotify</div>
-  <a href="https://open.spotify.com/track/4l4KExqbo5UOT2huLAjMDE" target="_blank" rel="noopener">Abrir música no Spotify</a>
- </div>
-
- <div id="start">
-  <div class="eyebrow">Uma experiência para</div>
-  <h2>Rayssa ✨</h2>
-  <p style="font:22px 'Cormorant Garamond';max-width:330px">
-   Prepare-se para alguns segundos de carinho, sob as luzes de uma cidade especial.
-  </p>
-  <button onclick="begin()">COMEÇAR A EXPERIÊNCIA</button>
-  <p style="font-size:10px;color:#cbb5ac;margin-top:16px">
-   Toque para começar e liberar a música.
-  </p>
- </div>
+<div id="music">
+ <iframe src="https://open.spotify.com/embed/track/4l4KExqbo5UOT2huLAjMDE?utm_source=generator"
+ allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+ loading="eager"></iframe>
+ <small>Trilha sonora · Nossa história</small>
 </div>
 
+<div id="opening">
+ <div class="tag">Um conto ilustrado</div>
+ <h1>Para Rayssa</h1>
+ <p>Há histórias que não precisam de muitas palavras para serem especiais.</p>
+ <button onclick="startStory()">ABRIR MEU PEQUENO CONTO</button>
+ <small style="margin-top:15px;color:#e8cdb5">Toque para começar e liberar a música.</small>
+</div>
+
+</div>
 <script>
 const scenes=[...document.querySelectorAll('.scene')];
 const bars=[...document.querySelectorAll('#progress i')];
-let current=0;
-let timer=null;
-let started=false;
-const duration=12000;
+let index=0, timer=null, started=false;
+const sceneTime=14000;
 
-function showScene(index){
- scenes.forEach((s,i)=>s.classList.toggle('active',i===index));
- bars.forEach((b,i)=>b.classList.toggle('done',i<=index));
- document.getElementById('film').dataset.scene=String(index);
- current=index;
+function show(n){
+ scenes.forEach((s,i)=>s.classList.toggle('active',i===n));
+ bars.forEach((b,i)=>b.classList.toggle('done',i<=n));
+ index=n;
 }
-function nextScene(){
+function next(){
  if(!started)return;
  clearTimeout(timer);
- if(current<scenes.length-1){
-  showScene(current+1);
-  timer=setTimeout(nextScene,duration);
+ if(index<scenes.length-1){
+  show(index+1);
+  timer=setTimeout(next,sceneTime);
  }else{
-  clearTimeout(timer);
   document.getElementById('skip').style.display='none';
  }
 }
-function begin(){
+function startStory(){
  if(started)return;
  started=true;
- document.getElementById('start').style.display='none';
- showScene(0);
- // O player Spotify tenta iniciar automaticamente.
- // A reprodução pode depender das permissões do navegador.
- timer=setTimeout(nextScene,duration);
+ document.getElementById('opening').style.display='none';
+ show(0);
+ timer=setTimeout(next,sceneTime);
 }
 </script>
 </body>
