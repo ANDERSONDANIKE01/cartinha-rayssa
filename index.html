@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#241b20">
+<title>Uma carta para Rayssa</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
+:root{--night:#21191e;--wine:#583640;--rose:#bd858b;--blush:#ead2ce;--paper:#fffaf4;--gold:#c5a779;--ink:#514044}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;min-height:100vh;background:var(--night);color:var(--paper);font-family:'DM Sans',sans-serif;overflow-x:hidden}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.18;background-image:radial-gradient(#e9c8c1 0.65px,transparent .65px);background-size:22px 22px}
+.ambient{position:fixed;inset:0;pointer-events:none;overflow:hidden}
+.orb{position:absolute;border-radius:50%;filter:blur(90px);opacity:.18}
+.orb.one{width:360px;height:360px;background:#b46f7b;top:-180px;left:-120px}
+.orb.two{width:420px;height:420px;background:#a47c58;right:-210px;bottom:-190px}
+.frame{width:min(100% - 30px,920px);margin:0 auto;position:relative;z-index:1;padding:32px 0 54px}
+.topline{display:flex;justify-content:space-between;align-items:center;border-bottom:1px solid #ffffff20;padding:4px 2px 18px;color:#d8bfc0;font-size:10px;letter-spacing:.28em;text-transform:uppercase}
+.topline .mark{display:flex;align-items:center;gap:10px}
+.mark svg{width:22px;height:22px}
+.hero{text-align:center;padding:55px 12px 18px}
+.eyebrow{font-size:10px;letter-spacing:.38em;text-transform:uppercase;color:#d4aa9d;margin-bottom:18px}
+h1{font-family:'Cormorant Garamond',serif;font-weight:400;font-size:clamp(48px,9vw,86px);line-height:.92;letter-spacing:-.035em;margin:0;color:#fff5ed}
+h1 em{font-weight:400;color:#d9a9a8}
+.intro{max-width:480px;margin:22px auto 0;color:#d7c5c4;font-weight:300;font-size:14px;line-height:1.9}
+.decor{display:flex;align-items:center;justify-content:center;gap:13px;margin:27px auto 0;color:var(--gold)}
+.decor:before,.decor:after{content:"";height:1px;width:58px;background:linear-gradient(90deg,transparent,#b99b77)}
+.decor:after{transform:rotate(180deg)}
+.decor svg{width:19px;height:19px}
+.stage{min-height:340px;display:grid;place-items:center;position:relative;margin:4px auto 0}
+.stage:before{content:"";position:absolute;width:min(78vw,440px);height:min(78vw,440px);border:1px solid #d9b6a733;border-radius:50%}
+.stage:after{content:"";position:absolute;width:min(66vw,370px);height:min(66vw,370px);border:1px dashed #d9b6a722;border-radius:50%}
+.spark{position:absolute;color:#d9b88b;opacity:.75}
+.spark.a{top:42px;left:19%;font-size:18px}.spark.b{right:18%;top:78px;font-size:13px}.spark.c{bottom:55px;left:23%;font-size:12px}.spark.d{right:22%;bottom:43px;font-size:18px}
+.envelope-wrap{position:relative;z-index:2;width:270px;height:190px;display:grid;place-items:center;cursor:pointer;outline:none}
+.envelope{position:relative;width:250px;height:164px;filter:drop-shadow(0 22px 28px #08050880);transition:transform .5s}
+.envelope-wrap:hover .envelope{transform:translateY(-7px) scale(1.015)}
+.back{position:absolute;inset:0;background:linear-gradient(135deg,#e9c9c1,#b77f83);border-radius:8px}
+.letterpeek{position:absolute;z-index:1;left:15px;right:15px;bottom:8px;height:130px;background:#fffaf4;border-radius:4px;transition:transform 1s cubic-bezier(.2,.8,.2,1)}
+.front{position:absolute;inset:0;z-index:3;background:linear-gradient(145deg,#f0d9d1,#c58d91);clip-path:polygon(0 0,50% 57%,100% 0,100% 100%,0 100%);border-radius:8px}
+.flap{position:absolute;z-index:4;inset:0;background:linear-gradient(145deg,#f7e9df,#d8a9a6);clip-path:polygon(0 0,100% 0,50% 67%);transform-origin:top;transition:transform .95s cubic-bezier(.2,.8,.2,1)}
+.seal{position:absolute;z-index:5;left:50%;top:57%;transform:translate(-50%,-50%);width:48px;height:48px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#dca9a6,#985b67 75%);border:1px solid #f2d7c4;display:grid;place-items:center;box-shadow:0 3px 15px #63394466;transition:opacity .3s}
+.seal svg{width:24px;height:24px}
+.hint{font-size:10px;letter-spacing:.24em;text-transform:uppercase;color:#d9c4bd;text-align:center;margin-top:-6px}
+.open .flap{transform:rotateX(180deg);z-index:0}
+.open .letterpeek{transform:translateY(-118px)}
+.open .seal{opacity:0}
+.open .envelope{transform:translateY(22px) scale(.88)}
+.letter-card{display:none;position:relative;max-width:690px;margin:8px auto 0;background:var(--paper);color:var(--ink);padding:clamp(28px,6vw,58px);box-shadow:0 28px 90px #09060988;border:1px solid #e8d7ca;animation:reveal .9s ease both}
+.open .letter-card{display:block}
+@keyframes reveal{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+.letter-card:before{content:"";position:absolute;inset:11px;border:1px solid #d9c3b2;pointer-events:none}
+.corner{position:absolute;width:78px;height:78px;opacity:.72}
+.corner.tl{top:18px;left:18px}.corner.br{bottom:18px;right:18px;transform:rotate(180deg)}
+.letter-head{text-align:center;position:relative;z-index:1;margin-bottom:30px}
+.letter-head .small{font-size:9px;letter-spacing:.32em;text-transform:uppercase;color:#a77b78}
+.letter-head h2{font:400 clamp(37px,7vw,54px)/1 'Cormorant Garamond',serif;margin:13px 0 0;color:#67444a}
+.ornament{display:flex;justify-content:center;align-items:center;gap:12px;margin:17px 0;color:#b18a67}
+.ornament:before,.ornament:after{content:"";width:50px;height:1px;background:#d9c6b4}
+.ornament svg{width:20px;height:20px}
+.copy{max-width:540px;margin:auto;position:relative;z-index:1}
+.copy p{font:400 17px/1.9 'Cormorant Garamond',serif;color:#59494a;margin:0 0 17px}
+.copy p.lead:first-letter{font-size:44px;float:left;line-height:.8;padding:8px 7px 0 0;color:#b87980}
+.pullquote{border-top:1px solid #e6d8ce;border-bottom:1px solid #e6d8ce;text-align:center;padding:18px 12px;margin:25px 0;color:#98666c;font:italic 24px/1.35 'Cormorant Garamond',serif}
+.signoff{text-align:right;margin-top:27px;color:#79545a;font:italic 24px 'Cormorant Garamond',serif}
+.signoff small{display:block;font:9px 'DM Sans',sans-serif;letter-spacing:.22em;text-transform:uppercase;color:#a78b83;margin-bottom:6px}
+.letter-foot{text-align:center;margin-top:35px;font-size:9px;letter-spacing:.25em;text-transform:uppercase;color:#b19a8c}
+.actions{text-align:center;min-height:28px;margin-top:18px}
+.reset{display:none;background:transparent;border:1px solid #cba9a0;color:#e8ceca;padding:10px 18px;border-radius:30px;font:10px 'DM Sans',sans-serif;letter-spacing:.14em;text-transform:uppercase;cursor:pointer}
+.open .reset{display:inline-block}
+@media(max-width:520px){.frame{padding-top:22px}.hero{padding-top:43px}.stage{min-height:300px}.stage:before{width:300px;height:300px}.stage:after{width:255px;height:255px}.envelope-wrap{transform:scale(.92)}.copy p{font-size:16px}.corner{width:56px;height:56px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="ambient"><div class="orb one"></div><div class="orb two"></div></div>
+<main class="frame" id="app">
+  <div class="topline">
+    <div class="mark"><svg viewBox="0 0 24 24" fill="none" stroke="#d8b38e" stroke-width="1.2"><path d="M12 21s-8-4.8-8-11a4.5 4.5 0 0 1 8-2.7A4.5 4.5 0 0 1 20 10c0 6.2-8 11-8 11Z"/></svg> Um gesto de carinho</div>
+    <span>Uma surpresa</span>
+  </div>
+  <header class="hero">
+    <div class="eyebrow">Feito com carinho, para você</div>
+    <h1>Para <em>Rayssa</em></h1>
+    <p class="intro">Tem coisas que a gente sente e nem sempre consegue dizer do jeito certo. Por isso, hoje eu quis transformar algumas palavras em uma pequena surpresa.</p>
+    <div class="decor"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 2c-2 4-2 7 0 10 2-3 2-6 0-10Zm0 10c-4-2-7-2-10 0 3 2 6 2 10 0Zm0 0c4-2 7-2 10 0-3 2-6 2-10 0Zm0 0c-2 4-2 7 0 10 2-3 2-6 0-10Z"/></svg></div>
+  </header>
+  <section class="stage" aria-label="Envelope fechado">
+    <span class="spark a">✧</span><span class="spark b">✦</span><span class="spark c">✧</span><span class="spark d">✦</span>
+    <div class="envelope-wrap" id="env" role="button" tabindex="0" aria-label="Toque para abrir sua carta">
+      <div class="envelope">
+        <div class="back"></div><div class="letterpeek"></div><div class="front"></div><div class="flap"></div>
+        <div class="seal"><svg viewBox="0 0 24 24" fill="none" stroke="#fff4e9" stroke-width="1.35" stroke-linecap="round" stroke-linejoin="round"><path d="M12 20s-7-4.2-7-9a3.8 3.8 0 0 1 7-2.1A3.8 3.8 0 0 1 19 11c0 4.8-7 9-7 9Z"/></svg></div>
+      </div>
+    </div>
+  </section>
+  <div class="hint" id="hint">Toque no envelope para abrir</div>
+  <article class="letter-card">
+    <svg class="corner tl" viewBox="0 0 80 80" fill="none" stroke="#bd8c83" stroke-width="1"><path d="M5 70C25 60 22 35 9 16M9 16c18 1 27 12 24 28M9 16C8 7 15 3 22 7M23 44c13-13 26-12 35-5M30 30c-1-10 5-17 14-18M30 30c-9 1-14 7-15 15"/><path d="M20 53c-3-8 1-13 8-15M44 19c4-6 10-8 16-5"/></svg>
+    <svg class="corner br" viewBox="0 0 80 80" fill="none" stroke="#bd8c83" stroke-width="1"><path d="M5 70C25 60 22 35 9 16M9 16c18 1 27 12 24 28M9 16C8 7 15 3 22 7M23 44c13-13 26-12 35-5M30 30c-1-10 5-17 14-18M30 30c-9 1-14 7-15 15"/><path d="M20 53c-3-8 1-13 8-15M44 19c4-6 10-8 16-5"/></svg>
+    <div class="letter-head">
+      <div class="small">Algumas palavras que eu queria te dizer</div>
+      <h2>Quero que você fique bem.</h2>
+      <div class="ornament"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.2"><path d="M12 3c-3 3-3 6 0 9 3-3 3-6 0-9Zm0 9c-4-2-7-1-9 2 4 2 7 1 9-2Zm0 0c4-2 7-1 9 2-4 2-7 1-9-2Z"/></svg></div>
+    </div>
+    <div class="copy">
+      <p class="lead">Ray, depois da nossa conversa, fiquei pensando em algumas coisas e quis deixar um carinho aqui para você.</p>
+      <p>Gosto de estar me aproximando de você. Gosto das nossas conversas, das risadas e da vontade de viver momentos juntos. Talvez eu nem sempre saiba demonstrar tudo isso do melhor jeito, mas meu carinho é verdadeiro.</p>
+      <p>Não quero que você sinta que precisa corresponder a expectativas ou ter todas as respostas agora. Quero que a gente possa se conhecer com calma, com leveza, respeito e sinceridade — sem pressão e sem precisar apressar o que ainda estamos construindo.</p>
+      <div class="pullquote">“As coisas bonitas merecem tempo, cuidado e vontade dos dois.”</div>
+      <p>Espero que seu dia fique um pouquinho mais leve. Cuide de você, descanse e não se cobre tanto. Quero que você saiba que torço pelo seu sorriso e que fico feliz por estar conhecendo alguém especial como você.</p>
+      <p>Que a gente continue descobrindo, aos poucos, o que pode nascer dessa aproximação. Um passo de cada vez, mas sempre com verdade.</p>
+      <div class="signoff"><small>Com carinho,</small>Anderson</div>
+    </div>
+    <div class="letter-foot">Uma lembrança simples • feita de coração</div>
+  </article>
+  <div class="actions"><button class="reset" id="reset">Fechar a carta</button></div>
+</main>
+<script>
+const app=document.getElementById('app'),env=document.getElementById('env'),hint=document.getElementById('hint'),reset=document.getElementById('reset');
+function openLetter(){app.classList.add('open');hint.textContent='';setTimeout(()=>document.querySelector('.letter-card').scrollIntoView({behavior:'smooth',block:'start'}),650)}
+function closeLetter(){app.classList.remove('open');hint.textContent='Toque no envelope para abrir';window.scrollTo({top:0,behavior:'smooth'})}
+env.addEventListener('click',openLetter);
+env.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();openLetter()}});
+reset.addEventListener('click',closeLetter);
+</script>
+</body>
+</html>
