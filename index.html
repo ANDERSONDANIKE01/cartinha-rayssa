@@ -2,521 +2,255 @@
 <html lang="pt-BR">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="theme-color" content="#260b16">
-<title>Para Rayssa | Com carinho</title>
-
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#100914">
+<title>Uma noite para Rayssa</title>
 <style>
-@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=DM+Sans:wght@300;400;500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400;500&display=swap');
 
 *{box-sizing:border-box}
-
-:root{
- --vinho:#260b16;
- --vinho2:#501b31;
- --dourado:#d8b779;
- --dourado2:#f2dfb8;
- --papel:#f8f0df;
- --texto:#50362f;
-}
-
 body{
- margin:0;
- min-height:100vh;
- color:#f8eddf;
- font-family:'DM Sans',sans-serif;
+ margin:0;background:#100914;color:#fff2e6;
+ font-family:'DM Sans',sans-serif;overflow:hidden;
+}
+#film{
+ min-height:100svh;position:relative;overflow:hidden;
+ background:linear-gradient(#171329,#57263f 65%,#160d1b);
+}
+.sky{
+ position:absolute;inset:0;
  background:
- radial-gradient(ellipse at 50% 15%,#71334a 0%,#421728 42%,#1e0812 100%);
- overflow-x:hidden;
+ radial-gradient(circle at 15% 18%,#fff 1px,transparent 2px),
+ radial-gradient(circle at 80% 12%,#fff 1px,transparent 2px),
+ radial-gradient(circle at 65% 27%,#fff 1px,transparent 2px),
+ radial-gradient(circle at 30% 38%,#fff 1px,transparent 2px),
+ radial-gradient(circle at 90% 42%,#fff 1px,transparent 2px);
+ background-size:140px 110px,180px 150px,130px 170px,170px 130px,190px 160px;
 }
-
-body:before{
- content:"";
- position:fixed;
- inset:0;
- pointer-events:none;
- opacity:.22;
- background-image:
- radial-gradient(2px 2px at 15% 20%,#f5dca9 99%,transparent),
- radial-gradient(2px 2px at 80% 25%,#f5dca9 99%,transparent),
- radial-gradient(1px 1px at 35% 75%,#f5dca9 99%,transparent),
- radial-gradient(2px 2px at 90% 80%,#f5dca9 99%,transparent);
- background-size:220px 190px;
+.moon{
+ position:absolute;right:13%;top:10%;
+ width:75px;height:75px;border-radius:50%;
+ background:#ffe8b6;box-shadow:0 0 50px #ffe4a877;
 }
-
-main{
- min-height:100vh;
- display:flex;
- align-items:center;
- justify-content:center;
- padding:35px 18px;
+.city{
+ position:absolute;bottom:0;width:100%;height:48%;
+ display:flex;align-items:end;justify-content:space-around;
 }
-
-.frame{
- width:min(100%,550px);
- position:relative;
- text-align:center;
- padding:34px 20px;
- border:1px solid rgba(216,183,121,.65);
- outline:1px solid rgba(216,183,121,.2);
- outline-offset:7px;
+.building{
+ position:relative;width:13%;height:var(--h);
+ background:linear-gradient(90deg,#171522,#292036);
+ border:1px solid #b68b7440;
+ box-shadow:inset 0 0 20px #0008;
 }
-
-.corner{
- position:absolute;
- width:90px;
- height:90px;
- pointer-events:none;
+.building:before{
+ content:"";position:absolute;inset:12px 8px;
+ background:repeating-linear-gradient(0deg,transparent 0 17px,#edc17b 18px 22px,transparent 23px 30px);
+ opacity:.75;
 }
-
-.corner svg{
- width:100%;
- height:100%;
- fill:none;
- stroke:var(--dourado);
- stroke-width:1.2;
+.building:after{
+ content:"";position:absolute;inset:12px 8px;
+ background:repeating-linear-gradient(90deg,transparent 0 14px,#edc17b 15px 18px,transparent 19px 27px);
+ opacity:.65;
 }
-
-.tl{top:5px;left:5px}
-.tr{top:5px;right:5px;transform:scaleX(-1)}
-.bl{bottom:5px;left:5px;transform:scaleY(-1)}
-.br{bottom:5px;right:5px;transform:scale(-1)}
-
-.eyebrow{
- color:var(--dourado2);
- text-transform:uppercase;
- font-size:10px;
- letter-spacing:4px;
- margin:12px 0 15px;
+.street{
+ position:absolute;bottom:0;height:14%;width:100%;
+ background:linear-gradient(#28202e,#100d17);
+ border-top:2px solid #d7a96b77;
 }
-
-h1{
- font-family:'Cormorant Garamond',serif;
- font-size:clamp(48px,12vw,68px);
- font-weight:500;
- line-height:1;
- color:#f7e6c5;
- margin:0;
+.street:after{
+ content:"";position:absolute;top:50%;left:0;width:100%;height:2px;
+ background:repeating-linear-gradient(90deg,#f3d59a 0 35px,transparent 35px 70px);
 }
-
-.subtitle{
- font-family:'Cormorant Garamond',serif;
- font-size:22px;
- font-style:italic;
- color:#e9cca0;
- margin:15px 0 28px;
-}
-
-.divider{
- display:flex;
- align-items:center;
- justify-content:center;
- gap:15px;
- color:var(--dourado);
- margin-bottom:28px;
-}
-
-.divider:before,.divider:after{
- content:"";
- width:65px;
- height:1px;
- background:var(--dourado);
-}
-
-.envelope-button{
- display:block;
- width:min(100%,340px);
- margin:auto;
- padding:0;
- border:0;
- background:none;
- cursor:pointer;
- filter:drop-shadow(0 20px 25px #0007);
- transition:.4s;
-}
-
-.envelope-button:hover{
- transform:translateY(-5px);
-}
-
-.envelope{
- height:215px;
- position:relative;
- overflow:hidden;
- border:1px solid #d4ad73;
- border-radius:5px;
- background:linear-gradient(145deg,#78344c,#421629);
- box-shadow:inset 0 0 0 7px #f0d39b12;
-}
-
-.back{
- position:absolute;
- inset:0;
- background:linear-gradient(140deg,#76334a,#3d1427);
-}
-
-.left{
- position:absolute;
- inset:0;
- background:#e8c58b20;
- clip-path:polygon(0 0,50% 58%,0 100%);
-}
-
-.right{
- position:absolute;
- inset:0;
- background:#e8c58b19;
- clip-path:polygon(100% 0,50% 58%,100% 100%);
-}
-
-.bottom{
- position:absolute;
- inset:0;
- background:linear-gradient(150deg,#91495a,#501a30);
- clip-path:polygon(0 100%,50% 45%,100% 100%);
-}
-
-.flap{
- position:absolute;
- inset:0;
- background:linear-gradient(150deg,#a85d70,#66253d);
- clip-path:polygon(0 0,100% 0,50% 59%);
- transform-origin:top;
- transition:transform .9s ease;
- z-index:3;
-}
-
-.seal{
- position:absolute;
- z-index:5;
- left:50%;
- top:49%;
- transform:translate(-50%,-50%);
- width:66px;
- height:66px;
- border-radius:50%;
- display:grid;
- place-items:center;
- background:radial-gradient(circle at 35% 25%,#f5dfa9,#c29250 65%,#87552e);
- border:2px solid #f3d9a4;
- box-shadow:0 5px 15px #16060d88,inset 0 0 0 4px #6b3a301c;
- transition:.5s;
-}
-
-.seal svg{
- width:27px;
- fill:none;
- stroke:#702a3e;
- stroke-width:1.6;
-}
-
-.env-name{
- position:absolute;
+.scene{
+ position:absolute;inset:0;display:none;
+ align-items:center;justify-content:center;flex-direction:column;
+ text-align:center;padding:35px 25px 22%;
+ animation:appear 1.3s ease both;
  z-index:2;
- bottom:15px;
- left:0;
- right:0;
- color:#f5dfb8;
- font-family:'Cormorant Garamond',serif;
- font-size:20px;
- letter-spacing:2px;
 }
-
-.tap{
- color:#e8cfa5;
- font-size:11px;
- letter-spacing:2px;
- text-transform:uppercase;
- margin-top:20px;
+.scene.active{display:flex}
+.scene h1{
+ font:500 clamp(55px,13vw,90px)/.9 'Cormorant Garamond',serif;
+ color:#ffe9c9;margin:10px 0;
+ text-shadow:0 0 35px #e3ad7c66;
 }
-
-.signature{
- font-family:'Cormorant Garamond',serif;
- font-size:20px;
- color:#f0d9b1;
- margin-top:25px;
+.scene h2{
+ font:400 clamp(35px,9vw,57px)/1.05 'Cormorant Garamond',serif;
+ color:#ffe8d0;margin:0 auto 20px;max-width:600px;
 }
-
-.letter-wrap{
- display:none;
- margin:32px auto 0;
- width:min(100%,500px);
- animation:subir .9s ease both;
+.scene p{
+ font:400 clamp(21px,5.5vw,29px)/1.35 'Cormorant Garamond',serif;
+ color:#f6dfd1;max-width:520px;margin:10px auto;
 }
-
-.letter{
- position:relative;
- text-align:left;
- padding:clamp(26px,6vw,42px);
- color:var(--texto);
- background:linear-gradient(145deg,#fff9ed,#f0e2c8);
- border:1px solid #d0ad77;
- box-shadow:0 18px 50px #0008;
+.eyebrow{
+ color:#e9c48e;text-transform:uppercase;
+ letter-spacing:4px;font-size:10px;
 }
-
-.letter:before{
- content:"";
- position:absolute;
- inset:9px;
- border:1px solid #a77d4d66;
- pointer-events:none;
-}
-
-.letter-top{
+.rule{width:55px;height:1px;background:#e9c48e;margin:20px auto}
+.heart{color:#e99aab;font-size:28px;animation:pulse 1.8s infinite}
+#music{
+ position:absolute;z-index:8;bottom:15px;left:50%;
+ transform:translateX(-50%);width:min(90%,360px);
  text-align:center;
- font-family:'Cormorant Garamond',serif;
- color:#986b45;
- font-size:18px;
- font-style:italic;
 }
-
-.letter h2{
- text-align:center;
- font-family:'Cormorant Garamond',serif;
- font-weight:500;
- font-size:34px;
- color:#71354a;
- margin:12px 0 25px;
+#music iframe{
+ width:100%;height:80px;border:0;border-radius:12px;
+ opacity:.92;
 }
-
-.letter p{
- position:relative;
- font-family:'Cormorant Garamond',serif;
- font-size:19px;
- line-height:1.6;
- margin:0 0 16px;
+#music a{color:#f2d4ac;font-size:11px}
+#hint{font-size:10px;color:#e8d5c4;margin:5px}
+#progress{
+ position:absolute;top:18px;left:50%;transform:translateX(-50%);
+ display:flex;gap:6px;z-index:9;
 }
-
-.letter strong{
- color:#71354a;
+#progress i{width:24px;height:2px;background:#ffffff45}
+#progress i.done{background:#e9c48e}
+#skip{
+ position:absolute;right:16px;top:12px;z-index:10;
+ background:#21142199;color:#f8dfc5;
+ border:1px solid #e9c48e66;border-radius:20px;
+ padding:9px 13px;font-size:10px;
 }
-
-.closing{
- text-align:right;
- margin-top:25px!important;
- color:#71354a;
- font-style:italic;
+#start{
+ position:absolute;inset:0;z-index:20;
+ display:flex;align-items:center;justify-content:center;
+ flex-direction:column;text-align:center;padding:30px;
+ background:linear-gradient(#160e20eF,#281421eF);
 }
-
-.closing strong{
- font-size:27px;
- font-weight:500;
+#start h2{
+ font:400 42px 'Cormorant Garamond',serif;
 }
-
-
-.music-box{
- margin:0 0 26px;
- padding:15px;
- border:1px solid #c9a66f;
- border-radius:12px;
- background:linear-gradient(145deg,#f5e8d0,#ead8b9);
- box-shadow:0 7px 18px #5b35251a;
+#start button{
+ background:linear-gradient(135deg,#f4d8a5,#c18c55);
+ color:#21111a;border:0;border-radius:30px;
+ padding:15px 28px;font-weight:500;letter-spacing:1px;
 }
-.music-caption{
- margin:0 0 10px!important;
- text-align:center;
- color:#80513f;
- font-family:'Cormorant Garamond',serif!important;
- font-size:18px!important;
- font-style:italic;
+@keyframes appear{
+ from{opacity:0;transform:translateY(22px);filter:blur(5px)}
+ to{opacity:1;transform:translateY(0);filter:blur(0)}
 }
-.music-box iframe{
- display:block;
- width:100%;
- height:152px;
- border:0;
- border-radius:9px;
-}
-
-.back-button{
- margin-top:22px;
- padding:12px 24px;
- border:1px solid var(--dourado);
- border-radius:30px;
- color:#f4dfb8;
- background:transparent;
- cursor:pointer;
- letter-spacing:1px;
-}
-
-.opened .flap{
- transform:rotateX(180deg);
- z-index:1;
-}
-
-.opened .seal{
- opacity:0;
- transform:translate(-50%,-70%) scale(.6);
-}
-
-.opened .envelope-button{
- transform:scale(.96);
- pointer-events:none;
-}
-
-.opened .letter-wrap{
- display:block;
-}
-
-.opened .tap{
- display:none;
-}
-
-@keyframes subir{
- from{opacity:0;transform:translateY(25px)}
- to{opacity:1;transform:translateY(0)}
-}
-
-@media(max-width:420px){
- .frame{padding:28px 13px}
- .corner{width:65px;height:65px}
- .envelope{height:190px}
- .letter p{font-size:18px}
-}
-
+@keyframes pulse{50%{transform:scale(1.2)}}
 @media(prefers-reduced-motion:reduce){
- *,*:before,*:after{animation:none!important;transition:none!important}
+ *,*:before,*:after{animation:none!important}
 }
 </style>
 </head>
-
 <body>
-<main>
-<section class="frame" id="frame">
+<div id="film">
+ <div class="sky"></div><div class="moon"></div>
 
-<!-- Ornamentos florais desenhados -->
-<div class="corner tl">
-<svg viewBox="0 0 100 100">
-<path d="M5 95C35 80 20 40 72 5M15 73C32 60 38 38 38 18M30 86C55 66 60 42 91 25"/>
-<path d="M29 52C12 44 12 29 17 20C32 26 36 39 29 52Z"/>
-<path d="M53 32C46 17 55 7 65 4C70 19 64 29 53 32Z"/>
-<path d="M68 62C66 45 78 36 91 36C90 52 80 62 68 62Z"/>
-<path d="M19 72C5 68 4 56 8 49C20 54 24 64 19 72Z"/>
-</svg>
-</div>
-
-<div class="corner tr">
-<svg viewBox="0 0 100 100">
-<path d="M5 95C35 80 20 40 72 5M15 73C32 60 38 38 38 18M30 86C55 66 60 42 91 25"/>
-<path d="M29 52C12 44 12 29 17 20C32 26 36 39 29 52Z"/>
-<path d="M53 32C46 17 55 7 65 4C70 19 64 29 53 32Z"/>
-<path d="M68 62C66 45 78 36 91 36C90 52 80 62 68 62Z"/>
-<path d="M19 72C5 68 4 56 8 49C20 54 24 64 19 72Z"/>
-</svg>
-</div>
-
-<div class="corner bl">
-<svg viewBox="0 0 100 100">
-<path d="M5 95C35 80 20 40 72 5M15 73C32 60 38 38 38 18M30 86C55 66 60 42 91 25"/>
-<path d="M29 52C12 44 12 29 17 20C32 26 36 39 29 52Z"/>
-<path d="M53 32C46 17 55 7 65 4C70 19 64 29 53 32Z"/>
-<path d="M68 62C66 45 78 36 91 36C90 52 80 62 68 62Z"/>
-</svg>
-</div>
-
-<div class="corner br">
-<svg viewBox="0 0 100 100">
-<path d="M5 95C35 80 20 40 72 5M15 73C32 60 38 38 38 18M30 86C55 66 60 42 91 25"/>
-<path d="M29 52C12 44 12 29 17 20C32 26 36 39 29 52Z"/>
-<path d="M53 32C46 17 55 7 65 4C70 19 64 29 53 32Z"/>
-<path d="M68 62C66 45 78 36 91 36C90 52 80 62 68 62Z"/>
-</svg>
-</div>
-
-<p class="eyebrow">Um pequeno presente, feito com carinho</p>
-<h1>Para Rayssa</h1>
-<p class="subtitle">Algumas palavras vêm do coração.</p>
-
-<div class="divider">✧</div>
-
-<button class="envelope-button" id="openButton" aria-label="Abrir a carta">
-<div class="envelope">
- <div class="back"></div>
- <div class="left"></div>
- <div class="right"></div>
- <div class="bottom"></div>
- <div class="flap"></div>
- <div class="seal">
-  <svg viewBox="0 0 24 24">
-   <path d="M20.8 8.8c0 5-8.8 10.1-8.8 10.1S3.2 13.8 3.2 8.8A4.5 4.5 0 0 1 12 6.6a4.5 4.5 0 0 1 8.8 2.2Z"/>
-  </svg>
+ <div class="city">
+  <div class="building" style="--h:48%"></div>
+  <div class="building" style="--h:75%"></div>
+  <div class="building" style="--h:58%"></div>
+  <div class="building" style="--h:90%"></div>
+  <div class="building" style="--h:65%"></div>
+  <div class="building" style="--h:80%"></div>
+  <div class="building" style="--h:52%"></div>
  </div>
- <div class="env-name">Com carinho, Anderson</div>
+ <div class="street"></div>
+
+ <div id="progress">
+  <i class="done"></i><i></i><i></i><i></i><i></i><i></i>
+ </div>
+ <button id="skip" onclick="nextScene()">Pular cena ›</button>
+
+ <section class="scene active">
+  <div class="eyebrow">Uma noite especial</div>
+  <div class="heart">✧</div>
+  <h1>Rayssa</h1>
+  <div class="rule"></div>
+  <p>Algumas pessoas chegam de mansinho…</p>
+ </section>
+
+ <section class="scene">
+  <div class="eyebrow">Cena 02 · A descoberta</div>
+  <h2>E, sem perceber, começam a mudar a paisagem dos nossos dias.</h2>
+  <p>Como as luzes de uma cidade que fica ainda mais bonita à noite.</p>
+ </section>
+
+ <section class="scene">
+  <div class="eyebrow">Cena 03 · O que eu sinto</div>
+  <h2>Gosto de conhecer você.</h2>
+  <p>Das conversas, das risadas e dos pequenos momentos que dão vontade de viver outros.</p>
+ </section>
+
+ <section class="scene">
+  <div class="eyebrow">Cena 04 · Sem pressa</div>
+  <h2>Não quero apressar a história.</h2>
+  <p>Quero que cada coisa aconteça naturalmente, com liberdade, respeito e vontade dos dois lados.</p>
+ </section>
+
+ <section class="scene">
+  <div class="eyebrow">Cena 05 · O que importa</div>
+  <h2>Não procuro perfeição.</h2>
+  <p>Acredito na beleza de duas pessoas que se acolhem, se respeitam e escolhem continuar se conhecendo.</p>
+ </section>
+
+ <section class="scene">
+  <div class="eyebrow">Última cena</div>
+  <h2>Que a vida ainda nos reserve boas surpresas.</h2>
+  <p>E que nunca faltem motivos para sorrir, tranquilidade no coração e carinho pelo caminho.</p>
+  <div class="rule"></div>
+  <p style="font-size:27px;color:#e9c48e">Com carinho, Anderson.</p>
+  <div class="heart">♥</div>
+ </section>
+
+ <div id="music">
+  <iframe id="spotify"
+   src="https://open.spotify.com/embed/track/4l4KExqbo5UOT2huLAjMDE?utm_source=generator&autoplay=1"
+   allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
+   loading="eager"></iframe>
+  <div id="hint">Trilha sonora · Spotify</div>
+  <a href="https://open.spotify.com/track/4l4KExqbo5UOT2huLAjMDE" target="_blank" rel="noopener">Abrir música no Spotify</a>
+ </div>
+
+ <div id="start">
+  <div class="eyebrow">Uma experiência para</div>
+  <h2>Rayssa ✨</h2>
+  <p style="font:22px 'Cormorant Garamond';max-width:330px">
+   Prepare-se para alguns segundos de carinho, sob as luzes de uma cidade especial.
+  </p>
+  <button onclick="begin()">COMEÇAR A EXPERIÊNCIA</button>
+  <p style="font-size:10px;color:#cbb5ac;margin-top:16px">
+   Toque para começar e liberar a música.
+  </p>
+ </div>
 </div>
-</button>
-
-<p class="tap">Toque no envelope para abrir</p>
-<div class="signature">Preparado especialmente para você</div>
-
-<div class="letter-wrap" id="letterWrap">
-<article class="letter">
-
-<p class="letter-top">Um carinho em forma de palavras...</p>
-<h2>Para você, Rayssa</h2>
-
-<div class="music-box">
-<p class="music-caption">Uma música para acompanhar sua leitura...</p>
-<iframe
- id="spotifyMusic"
- title="Música no Spotify"
- src="https://open.spotify.com/embed/track/71NJqTdB9bF2wfVEUzR9B1?utm_source=generator"
- allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
- loading="lazy">
-</iframe>
-</div>
-
-
-<p>Rayssa,</p>
-
-<p>Às vezes, existem sentimentos que a gente não consegue explicar tão bem em uma conversa. Por isso, resolvi transformar algumas palavras em um pequeno presente para você.</p>
-
-<p>Quero que saiba que gosto de estar conhecendo você. Gosto das nossas conversas, dos nossos momentos, das risadas e dessa vontade de encontrar motivos para estar mais perto. Talvez eu ainda não saiba demonstrar tudo da maneira mais bonita, mas existe sinceridade em cada gesto meu.</p>
-
-<p>Não quero que você pense que precisa ser perfeita, ter todas as respostas ou corresponder a qualquer expectativa. Você não precisa carregar o peso de agradar ninguém o tempo todo. Quero que tenha liberdade para ser exatamente quem é, com seus dias bons, seus dias difíceis, suas qualidades e até suas imperfeições.</p>
-
-<p>Se existe algo que desejo construir, é uma aproximação leve, onde os dois possam se sentir bem, onde o carinho seja espontâneo, o respeito esteja presente e a vontade de continuar venha naturalmente dos dois lados.</p>
-
-<p><strong>Não procuro uma história perfeita. Acredito muito mais na beleza de duas pessoas que, mesmo com suas diferenças, escolhem se conhecer, cuidar uma da outra e fazer dar certo enquanto existir vontade.</strong></p>
-
-<p>Espero que você nunca duvide do quanto merece ser bem tratada, respeitada, valorizada e lembrada com carinho. Não deixe que momentos difíceis façam você esquecer o quanto é especial.</p>
-
-<p>E se hoje essas palavras conseguirem colocar um sorriso no seu rosto, mesmo que pequeno, já terão cumprido seu propósito.</p>
-
-<p>Não sei o que o futuro reserva, nem quero antecipar capítulos que ainda nem começaram. Só sei que fico feliz pela oportunidade de conhecer você e descobrir, com calma, tudo aquilo que ainda podemos viver.</p>
-
-<p>Que nunca faltem motivos para sorrir, tranquilidade para o coração e pessoas que façam bem à sua vida.</p>
-
-<p class="closing">
-Com carinho e sinceridade,<br>
-<strong>Anderson.</strong>
-</p>
-
-</article>
-
-<button class="back-button" id="backButton">Fechar a carta</button>
-</div>
-
-</section>
-</main>
 
 <script>
-const frame=document.getElementById('frame');
+const scenes=[...document.querySelectorAll('.scene')];
+const bars=[...document.querySelectorAll('#progress i')];
+let current=0;
+let timer=null;
+let started=false;
+const duration=8500;
 
-document.getElementById('openButton').addEventListener('click',()=>{
- frame.classList.add('opened');
- setTimeout(()=>{
-  document.getElementById('letterWrap').scrollIntoView({
-   behavior:'smooth',
-   block:'start'
-  });
- },400);
-});
-
-document.getElementById('backButton').addEventListener('click',()=>{
- frame.classList.remove('opened');
- window.scrollTo({top:0,behavior:'smooth'});
-});
+function showScene(index){
+ scenes.forEach((s,i)=>s.classList.toggle('active',i===index));
+ bars.forEach((b,i)=>b.classList.toggle('done',i<=index));
+ current=index;
+}
+function nextScene(){
+ if(!started)return;
+ clearTimeout(timer);
+ if(current<scenes.length-1){
+  showScene(current+1);
+  timer=setTimeout(nextScene,duration);
+ }else{
+  clearTimeout(timer);
+  document.getElementById('skip').style.display='none';
+ }
+}
+function begin(){
+ if(started)return;
+ started=true;
+ document.getElementById('start').style.display='none';
+ showScene(0);
+ // O player Spotify tenta iniciar automaticamente.
+ // A reprodução pode depender das permissões do navegador.
+ timer=setTimeout(nextScene,duration);
+}
 </script>
-
 </body>
 </html>
