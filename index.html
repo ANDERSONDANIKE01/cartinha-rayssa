@@ -1,276 +1,121 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="pt-BR">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#21172a">
-<title>Um conto para Rayssa</title>
-<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=DM+Sans:wght@300;400&display=swap" rel="stylesheet">
-<style>
-*{box-sizing:border-box}
-body{margin:0;background:#171322;color:#fff1df;font-family:'DM Sans',sans-serif;overflow:hidden}
-#book{height:100svh;position:relative;overflow:hidden;background:#30213a}
-.scene{
- position:absolute;inset:0;display:none;overflow:hidden;
- animation:fadeIn 1.4s ease both;
-}
-.scene.active{display:block}
-.art{position:absolute;inset:0;width:100%;height:100%}
-.caption{
- position:absolute;z-index:3;left:8%;right:8%;top:12%;
- text-align:center;text-shadow:0 2px 18px #1b1125;
-}
-.tag{font-size:10px;letter-spacing:4px;text-transform:uppercase;color:#f1d29b}
-h1,h2{font-family:'Cormorant Garamond',serif;font-weight:400}
-h1{font-size:clamp(64px,15vw,100px);line-height:.85;margin:22px 0;color:#fff0d4}
-h2{font-size:clamp(34px,8vw,52px);line-height:1.02;margin:15px auto;color:#fff0d4}
-.caption p{
- font:clamp(21px,5vw,27px)/1.3 'Cormorant Garamond',serif;
- max-width:470px;margin:18px auto;color:#f8e4d1
-}
-#opening{
- position:absolute;inset:0;z-index:10;
- display:flex;align-items:center;justify-content:center;
- flex-direction:column;text-align:center;padding:25px;
- background:linear-gradient(#21182bee,#3c263fee);
-}
-#opening h1{font-size:76px}
-#opening p{font:italic 25px 'Cormorant Garamond';max-width:330px}
-button{
- border:1px solid #f0d09b;background:#e8c38c;color:#261827;
- padding:14px 26px;border-radius:30px;letter-spacing:1px;
- font-size:11px;margin-top:20px;cursor:pointer
-}
-#progress{position:absolute;z-index:8;top:17px;left:0;right:0;display:flex;justify-content:center;gap:5px}
-#progress i{height:2px;width:25px;background:#ffffff55}
-#progress i.done{background:#f0d09b}
-#skip{position:absolute;z-index:9;right:13px;top:32px;background:#20162b99;color:#fff0d4;border-color:#e9c58d;padding:8px 13px}
-#music{position:absolute;z-index:7;bottom:7px;left:50%;transform:translateX(-50%);width:min(90%,350px);text-align:center}
-#music iframe{width:100%;height:80px;border:0;border-radius:10px}
-#music small{font-size:10px;color:#f4dfc5}
-.credit{position:absolute;bottom:105px;left:0;right:0;text-align:center;font:italic 22px 'Cormorant Garamond';color:#ffe0ad;z-index:4}
-.float{animation:float 4s ease-in-out infinite}
-.sway{transform-origin:bottom;animation:sway 5s ease-in-out infinite}
-.twinkle{animation:twinkle 2s ease-in-out infinite alternate}
-.walk{animation:walk 3s ease-in-out infinite alternate}
-@keyframes fadeIn{from{opacity:0;filter:blur(8px)}to{opacity:1;filter:blur(0)}}
-@keyframes float{50%{transform:translateY(-12px)}}
-@keyframes sway{50%{transform:rotate(4deg)}}
-@keyframes twinkle{to{opacity:.2}}
-@keyframes walk{to{transform:translateX(18px)}}
-@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+  <meta name="theme-color" content="#160e14">
+  <meta name="description" content="Uma experiência interativa para criar momentos, conversas e lembranças.">
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="icon" href="assets/icon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="styles.css">
+  <title>Entre Nós ❤️</title>
 </head>
 <body>
-<div id="book">
+  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
+  <header class="topbar">
+    <a class="brand" href="#inicio" aria-label="Entre Nós, início"><span class="brand-mark">♡</span><span>ENTRE <b>NÓS</b></span></a>
+    <button id="installBtn" class="install-btn" hidden>Instalar app</button>
+    <button id="menuBtn" class="icon-btn" aria-label="Abrir menu">☰</button>
+  </header>
 
-<div id="progress">
- <i class="done"></i><i></i><i></i><i></i><i></i>
-</div>
-<button id="skip" onclick="next()">Próxima cena ›</button>
+  <nav id="mobileNav" class="mobile-nav" hidden>
+    <a href="#convites">Convites</a><a href="#conversa">Perguntas</a><a href="#memorias">Memórias</a><a href="#playlist">Trilha sonora</a><a href="#surpresa">Surpresa</a>
+  </nav>
 
-<!-- CENA 1: A CIDADE ENCANTADA -->
-<section class="scene active">
-<svg class="art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
-<defs>
- <linearGradient id="sky1" x2="0" y2="1"><stop stop-color="#20203d"/><stop offset=".65" stop-color="#84506b"/><stop offset="1" stop-color="#e4a477"/></linearGradient>
- <linearGradient id="window1" x2="0" y2="1"><stop stop-color="#ffe5a2"/><stop offset="1" stop-color="#d58a62"/></linearGradient>
-</defs>
-<rect width="400" height="800" fill="url(#sky1)"/>
-<circle cx="310" cy="170" r="48" fill="#ffe8b9"/>
-<g fill="#fff1d4">
- <circle class="twinkle" cx="45" cy="115" r="3"/><circle class="twinkle" cx="120" cy="75" r="2"/>
- <circle class="twinkle" cx="220" cy="120" r="3"/><circle class="twinkle" cx="365" cy="85" r="2"/>
- <circle cx="75" cy="220" r="2"/><circle cx="260" cy="260" r="2"/>
-</g>
-<path d="M0 510 Q100 420 200 490 T400 470 V800 H0Z" fill="#44314c"/>
-<g fill="#29253d" stroke="#b27b75" stroke-width="2">
- <path d="M-15 500V330L30 290 75 330V500Z"/>
- <path d="M75 500V250L130 210 185 250V500Z"/>
- <path d="M190 500V325L235 285 280 325V500Z"/>
- <path d="M280 500V235L340 190 405 235V500Z"/>
-</g>
-<g fill="url(#window1)">
- <path d="M15 350h13v28H15zm30 0h13v28H45zm-30 55h13v28H15zm30 0h13v28H45z"/>
- <path d="M95 275h15v30H95zm45 0h15v30h-15zm-45 60h15v30H95zm45 0h15v30h-15z"/>
- <path d="M210 350h14v28h-14zm38 0h14v28h-14z"/>
- <path d="M300 260h15v32h-15zm48 0h15v32h-15zm-48 65h15v32h-15zm48 0h15v32h-15z"/>
-</g>
-<path d="M0 570Q200 520 400 570V800H0Z" fill="#211d31"/>
-<path d="M0 650Q200 600 400 650" stroke="#f0bd83" stroke-width="3" fill="none"/>
-<g class="float" fill="#e9b4a2"><path d="M195 600q-30-35 0-48 22 12 10 40 28-35 43-15 0 25-53 35z"/></g>
-</svg>
-<div class="caption">
- <div class="tag">Era uma vez...</div>
- <h1>Rayssa</h1>
- <p>Em uma cidade cheia de luzes, algumas histórias começam sem fazer barulho.</p>
-</div>
-</section>
+  <main>
+    <section id="inicio" class="hero section-shell">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-line"></span> UM CANTINHO NOSSO</p>
+        <h1>As melhores histórias<br><em>acontecem aos poucos.</em></h1>
+        <p class="hero-text">Sem pressa, sem roteiro pronto. Só a vontade de conhecer, conversar, rir e criar lembranças boas.</p>
+        <div class="hero-actions">
+          <a class="primary-btn" href="#convites">Vamos começar <span>↗</span></a>
+          <button class="text-btn" id="openNote">Abrir uma mensagem ♡</button>
+        </div>
+        <div class="hero-foot"><span class="pulse-dot"></span> Feito com carinho por Anderson</div>
+      </div>
+      <div class="hero-art">
+        <div class="orbit orbit-a"></div><div class="orbit orbit-b"></div>
+        <div class="moon">✦</div>
+        <div class="glass-card">
+          <div class="mini-label">UM LEMBRETE</div>
+          <div class="big-heart">♡</div>
+          <p>Não precisa ser perfeito.<br><strong>Só precisa ser verdadeiro.</strong></p>
+          <span class="card-spark">✧</span>
+        </div>
+        <div class="floating-chip chip-top">um sorriso de cada vez ✨</div>
+        <div class="floating-chip chip-bottom">♡ bons momentos</div>
+      </div>
+    </section>
 
-<!-- CENA 2: A PONTE -->
-<section class="scene">
-<svg class="art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
-<defs><linearGradient id="sky2" x2="0" y2="1"><stop stop-color="#263451"/><stop offset="1" stop-color="#bd8290"/></linearGradient></defs>
-<rect width="400" height="800" fill="url(#sky2)"/>
-<circle cx="70" cy="175" r="34" fill="#ffe2b2"/>
-<path d="M0 460Q200 430 400 460V800H0Z" fill="#34475c"/>
-<path d="M0 550Q200 480 400 550" fill="none" stroke="#f0c28c" stroke-width="4"/>
-<path d="M0 580Q200 510 400 580" fill="none" stroke="#e8b78a" stroke-width="3"/>
-<path d="M0 620Q200 550 400 620" fill="none" stroke="#f0c28c" stroke-width="2"/>
-<path d="M0 580Q200 370 400 580" stroke="#30263e" stroke-width="13" fill="none"/>
-<path d="M0 580Q200 370 400 580" stroke="#e9c28f" stroke-width="3" fill="none"/>
-<g stroke="#e9c28f" stroke-width="3">
- <path d="M40 560V420M100 510V390M160 470V375M220 470V375M280 510V390M340 560V420"/>
-</g>
-<g fill="#f9d79c">
- <circle cx="40" cy="420" r="5"/><circle cx="100" cy="390" r="5"/><circle cx="160" cy="375" r="5"/>
- <circle cx="220" cy="375" r="5"/><circle cx="280" cy="390" r="5"/><circle cx="340" cy="420" r="5"/>
-</g>
-<path d="M0 720Q200 670 400 720" stroke="#e8b77c" stroke-width="2" fill="none"/>
-<g class="float" fill="#f4d69e"><path d="M200 250l8 18 18 8-18 8-8 18-8-18-18-8 18-8z"/></g>
-</svg>
-<div class="caption">
- <div class="tag">Capítulo 02 · Um encontro</div>
- <h2>Às vezes, uma conversa ilumina mais que a cidade inteira.</h2>
- <p>E a vontade de conhecer alguém vira a parte mais bonita do caminho.</p>
-</div>
-</section>
+    <section class="intro-strip section-shell">
+      <span class="strip-star">✦</span>
+      <p>Um espaço para descobrir afinidades e combinar momentos — <strong>sempre no tempo e na vontade dos dois.</strong></p>
+    </section>
 
-<!-- CENA 3: JARDIM -->
-<section class="scene">
-<svg class="art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
-<defs><linearGradient id="garden" x2="0" y2="1"><stop stop-color="#6d5975"/><stop offset="1" stop-color="#e4a18e"/></linearGradient></defs>
-<rect width="400" height="800" fill="url(#garden)"/>
-<circle cx="300" cy="190" r="55" fill="#ffe1b1"/>
-<path d="M0 480Q200 390 400 480V800H0Z" fill="#435345"/>
-<path d="M0 600Q200 520 400 600V800H0Z" fill="#30483f"/>
-<g fill="#78936c">
- <circle cx="35" cy="470" r="60"/><circle cx="90" cy="430" r="55"/>
- <circle cx="340" cy="460" r="70"/><circle cx="285" cy="430" r="48"/>
-</g>
-<g class="sway" stroke="#78966c" stroke-width="5" fill="none">
- <path d="M70 700Q65 550 100 480M330 700Q335 540 300 480"/>
-</g>
-<g class="float">
- <path d="M190 520Q140 465 175 440Q195 425 200 465Q220 420 245 445Q260 480 200 530Z" fill="#e99caf"/>
- <path d="M200 530V650" stroke="#83a77b" stroke-width="5"/>
- <path d="M200 590Q155 550 140 575Q165 610 200 610" fill="#91aa7a"/>
-</g>
-<g fill="#f5d69b">
- <circle class="twinkle" cx="80" cy="240" r="4"/><circle class="twinkle" cx="250" cy="300" r="3"/>
- <circle class="twinkle" cx="350" cy="260" r="4"/><circle cx="150" cy="180" r="3"/>
-</g>
-</svg>
-<div class="caption">
- <div class="tag">Capítulo 03 · Pequenos detalhes</div>
- <h2>Gosto de conhecer você.</h2>
- <p>Das conversas, das risadas e dessa leveza que faz a gente querer repetir os momentos.</p>
-</div>
-</section>
+    <section id="convites" class="content-section section-shell">
+      <div class="section-heading"><div><p class="eyebrow">01 / PLANOS</p><h2>Que tal um momento <em>juntos?</em></h2></div><p>Escolha uma ideia que combine com seu dia. Depois, vocês podem conversar e combinar sem pressão.</p></div>
+      <div id="plansGrid" class="plans-grid">
+        <button class="plan-card" data-plan="Um passeio sem destino" data-icon="🚗"><span class="plan-icon">🚗</span><span class="plan-title">Um passeio sem destino</span><span class="plan-desc">Boa música, conversa e descobrir um lugar novo.</span><span class="plan-arrow">↗</span></button>
+        <button class="plan-card" data-plan="Sorvete e caminhada" data-icon="🍦"><span class="plan-icon">🍦</span><span class="plan-title">Sorvete e caminhada</span><span class="plan-desc">Simples, leve e com tempo para conversar.</span><span class="plan-arrow">↗</span></button>
+        <button class="plan-card" data-plan="Cinema e pipoca" data-icon="🎬"><span class="plan-icon">🎬</span><span class="plan-title">Cinema e pipoca</span><span class="plan-desc">Escolher um filme e comentar depois.</span><span class="plan-arrow">↗</span></button>
+        <button class="plan-card" data-plan="Ver o pôr do sol" data-icon="🌅"><span class="plan-icon">🌅</span><span class="plan-title">Ver o pôr do sol</span><span class="plan-desc">Um lugar bonito e nenhuma correria.</span><span class="plan-arrow">↗</span></button>
+        <button class="plan-card" data-plan="Jantar gostoso" data-icon="🍝"><span class="plan-icon">🍝</span><span class="plan-title">Jantar gostoso</span><span class="plan-desc">Comida boa e uma conversa melhor ainda.</span><span class="plan-arrow">↗</span></button>
+        <button class="plan-card" data-plan="Uma noite de jogos" data-icon="🎲"><span class="plan-icon">🎲</span><span class="plan-title">Uma noite de jogos</span><span class="plan-desc">Competição saudável e muitas risadas.</span><span class="plan-arrow">↗</span></button>
+      </div>
+      <div class="selection-bar"><div><span class="selection-kicker">IDEIA ESCOLHIDA</span><strong id="selectedPlan">Ainda não escolheu um plano</strong></div><button id="sharePlan" class="small-btn" disabled>Preparar convite ↗</button></div>
+    </section>
 
-<!-- CENA 4: RUA ROMÂNTICA -->
-<section class="scene">
-<svg class="art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
-<defs><linearGradient id="street" x2="0" y2="1"><stop stop-color="#332c4b"/><stop offset="1" stop-color="#a15e6b"/></linearGradient></defs>
-<rect width="400" height="800" fill="url(#street)"/>
-<path d="M0 0H100L160 500H0ZM300 0H400V500H240Z" fill="#39283e"/>
-<g fill="#e9b67f">
- <path d="M20 100h18v35H20zm45 0h18v35H65zM20 170h18v35H20zm45 0h18v35H65z"/>
- <path d="M320 90h18v35h-18zm45 0h18v35h-18zm-45 70h18v35h-18zm45 0h18v35h-18z"/>
-</g>
-<path d="M100 0L165 500H235L300 0" fill="#6b4858"/>
-<path d="M0 500L165 500 100 800H0ZM400 500L235 500 300 800H400Z" fill="#282238"/>
-<path d="M165 500L235 500 330 800H70Z" fill="#514052"/>
-<path d="M200 510V800" stroke="#e9bf8c" stroke-width="2" stroke-dasharray="15 20"/>
-<g class="float" fill="#e7a1a7">
- <path d="M190 440q-30-35 0-48 22 12 10 40 28-35 43-15 0 25-53 35z"/>
-</g>
-<g fill="#ffe0a7"><circle cx="200" cy="300" r="5"/><circle cx="200" cy="390" r="4"/></g>
-</svg>
-<div class="caption">
- <div class="tag">Capítulo 04 · Sem pressa</div>
- <h2>Não quero escrever o futuro antes da hora.</h2>
- <p>Quero que cada passo aconteça naturalmente, com respeito, liberdade e vontade dos dois lados.</p>
-</div>
-</section>
+    <section id="conversa" class="content-section dark-section">
+      <div class="section-shell">
+        <div class="section-heading"><div><p class="eyebrow">02 / CONEXÃO</p><h2>Uma pergunta pode abrir <em>uma boa conversa.</em></h2></div><p>Respondam quando tiverem vontade. Não é teste e não existe resposta certa.</p></div>
+        <div class="question-layout">
+          <div class="question-card">
+            <div class="question-top"><span>PERGUNTA ALEATÓRIA</span><span id="questionCount">01 / 12</span></div>
+            <div id="questionText" class="question-text">Qual é uma coisa simples que sempre consegue melhorar seu dia?</div>
+            <div class="question-bottom"><button id="nextQuestion" class="outline-btn">Outra pergunta <span>↻</span></button><button id="copyQuestion" class="light-btn">Compartilhar pergunta ↗</button></div>
+          </div>
+          <div class="question-aside"><div class="quote-mark">“</div><p>Às vezes, aproximar-se é simplesmente ter curiosidade de ouvir o mundo do outro.</p><span>— Entre Nós</span></div>
+        </div>
+      </div>
+    </section>
 
-<!-- CENA 5: FINAL -->
-<section class="scene">
-<svg class="art" viewBox="0 0 400 800" preserveAspectRatio="xMidYMid slice">
-<defs><linearGradient id="endSky" x2="0" y2="1"><stop stop-color="#211d3d"/><stop offset=".6" stop-color="#81506a"/><stop offset="1" stop-color="#e5a77f"/></linearGradient></defs>
-<rect width="400" height="800" fill="url(#endSky)"/>
-<circle cx="200" cy="235" r="85" fill="#ffe3b2" opacity=".95"/>
-<circle cx="200" cy="235" r="115" fill="#ffe3b2" opacity=".12"/>
-<path d="M0 530Q200 450 400 530V800H0Z" fill="#352b46"/>
-<g fill="#28243b">
- <path d="M-10 530V390H65V530ZM80 530V330H150V530ZM245 530V350H320V530ZM335 530V410H410V530Z"/>
-</g>
-<g fill="#f2c98d">
- <path d="M5 420h12v18H5zm28 0h12v18H33zm57-65h12v18H90zm35 0h12v18h-12z"/>
- <path d="M255 385h12v18h-12zm35 0h12v18h-12zm58 40h12v18h-12z"/>
-</g>
-<path d="M0 650Q200 590 400 650" stroke="#f1c18a" stroke-width="3" fill="none"/>
-<g class="float" fill="#e99cac">
- <path d="M200 570Q155 525 180 500Q200 485 205 525Q225 485 245 505Q260 540 200 570Z"/>
-</g>
-<g fill="#ffe6b8">
- <circle class="twinkle" cx="70" cy="150" r="3"/><circle class="twinkle" cx="330" cy="120" r="3"/>
- <circle class="twinkle" cx="110" cy="270" r="2"/><circle class="twinkle" cx="290" cy="300" r="2"/>
-</g>
-</svg>
-<div class="caption" style="top:13%">
- <div class="tag">Último capítulo</div>
- <h2>Não procuro uma história perfeita.</h2>
- <p>Gosto da ideia de descobrir, com calma, tudo aquilo que ainda podemos viver.</p>
- <p style="color:#ffe0ad">Que nunca faltem motivos para sorrir.</p>
- </div>
- <div class="credit">Com carinho, Anderson ♥</div>
-</section>
+    <section id="memorias" class="content-section section-shell">
+      <div class="section-heading"><div><p class="eyebrow">03 / LEMBRANÇAS</p><h2>Pequenos momentos, <em>grandes lembranças.</em></h2></div><p>Guardem aqui momentos que vocês queiram lembrar. Só adicionem fotos e textos que ambos estejam confortáveis em compartilhar.</p></div>
+      <div class="memory-composer">
+        <div class="memory-form">
+          <label for="memoryTitle">Nome da lembrança</label><input id="memoryTitle" maxlength="60" placeholder="Ex.: Uma noite divertida">
+          <label for="memoryText">O que vale guardar?</label><textarea id="memoryText" maxlength="280" rows="3" placeholder="Conte em poucas palavras..."></textarea>
+          <label for="memoryDate">Data (opcional)</label><input id="memoryDate" type="date">
+          <button id="addMemory" class="primary-btn">Guardar lembrança <span>＋</span></button>
+        </div>
+        <div class="memory-preview"><div class="polaroid"><div class="polaroid-photo">✧<span>♡</span>✧</div><p>O que importa<br>é o que faz bem.</p></div><span class="preview-caption">UM ESPAÇO PARA O QUE VIER</span></div>
+      </div>
+      <div id="memoriesList" class="memories-list"><div class="empty-state">Ainda não há lembranças por aqui. As melhores páginas começam em branco. ♡</div></div>
+    </section>
 
-<div id="music">
- <iframe src="https://open.spotify.com/embed/track/4l4KExqbo5UOT2huLAjMDE?utm_source=generator"
- allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture"
- loading="eager"></iframe>
- <small>Trilha sonora · Nossa história</small>
-</div>
+    <section id="playlist" class="content-section music-section">
+      <div class="section-shell music-layout">
+        <div><p class="eyebrow">04 / TRILHA SONORA</p><h2>Tem música que vira <em>lembrança.</em></h2><p class="music-copy">Adicione uma música ou playlist do Spotify. A reprodução depende do serviço e da interação de quem está usando.</p></div>
+        <div class="music-panel">
+          <div class="vinyl"><div class="vinyl-center">♡</div></div>
+          <label for="spotifyUrl">Link do Spotify</label>
+          <input id="spotifyUrl" type="url" placeholder="https://open.spotify.com/track/...">
+          <div class="music-actions"><button id="saveSpotify" class="small-btn">Salvar música</button><a id="spotifyOpen" class="music-link" href="#" target="_blank" rel="noopener" hidden>Abrir no Spotify ↗</a></div>
+          <div id="spotifyEmbed" class="spotify-embed"><span>Seu player aparecerá aqui depois de adicionar um link.</span></div>
+        </div>
+      </div>
+    </section>
 
-<div id="opening">
- <div class="tag">Um conto ilustrado</div>
- <h1>Para Rayssa</h1>
- <p>Há histórias que não precisam de muitas palavras para serem especiais.</p>
- <button onclick="startStory()">ABRIR MEU PEQUENO CONTO</button>
- <small style="margin-top:15px;color:#e8cdb5">Toque para começar e liberar a música.</small>
-</div>
+    <section id="surpresa" class="content-section section-shell surprise-section">
+      <div class="surprise-box"><div class="surprise-stars">✦　✧　✦</div><p class="eyebrow">05 / UM CARINHO</p><h2>Uma mensagem<br><em>sem precisar de ocasião.</em></h2><p>“Eu gosto da ideia de conhecer você de verdade, descobrir seus detalhes, suas histórias e as coisas que fazem seus olhos brilharem. Sem apressar nada. Só deixando acontecer, se também fizer sentido para você.”</p><button id="surpriseBtn" class="primary-btn">Abrir outro carinho ♡</button><div id="surpriseMessage" class="surprise-message" hidden></div></div>
+    </section>
+  </main>
 
-</div>
-<script>
-const scenes=[...document.querySelectorAll('.scene')];
-const bars=[...document.querySelectorAll('#progress i')];
-let index=0, timer=null, started=false;
-const sceneTime=14000;
+  <footer class="footer"><span class="brand"><span class="brand-mark">♡</span><span>ENTRE <b>NÓS</b></span></span><p>Feito com carinho. Vivido com liberdade.</p><button id="resetData" class="footer-reset">Limpar dados deste aparelho</button></footer>
 
-function show(n){
- scenes.forEach((s,i)=>s.classList.toggle('active',i===n));
- bars.forEach((b,i)=>b.classList.toggle('done',i<=n));
- index=n;
-}
-function next(){
- if(!started)return;
- clearTimeout(timer);
- if(index<scenes.length-1){
-  show(index+1);
-  timer=setTimeout(next,sceneTime);
- }else{
-  document.getElementById('skip').style.display='none';
- }
-}
-function startStory(){
- if(started)return;
- started=true;
- document.getElementById('opening').style.display='none';
- show(0);
- timer=setTimeout(next,sceneTime);
-}
-</script>
+  <dialog id="noteDialog" class="note-dialog"><button class="dialog-close" id="closeNote" aria-label="Fechar">×</button><p class="eyebrow">UMA MENSAGEM DO ANDERSON</p><h2>Oi, Rayssa. ♡</h2><p>Criei esse cantinho porque gosto de compartilhar coisas legais com você. Quero que seja leve: um lugar para rir, conversar, escolher um passeio e, quem sabe, construir lembranças bonitas. Fique à vontade para explorar — e para me dizer o que achou.</p><button id="noteOk" class="primary-btn">Continuar <span>♡</span></button></dialog>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="app.js"></script>
 </body>
 </html>

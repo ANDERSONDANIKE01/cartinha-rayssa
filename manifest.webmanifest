@@ -1,0 +1,19 @@
+{
+  "name": "Entre Nós — Rayssa",
+  "short_name": "Entre Nós",
+  "description": "Um espaço para conversas, convites e lembranças.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#100b10",
+  "theme_color": "#160e14",
+  "lang": "pt-BR",
+  "icons": [
+    {
+      "src": "assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
